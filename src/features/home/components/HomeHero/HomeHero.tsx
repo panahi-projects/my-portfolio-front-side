@@ -6,7 +6,13 @@ import { getIcon } from "@/features/home/constants/icons";
 import { TypingTagline } from "@/features/home/components/TypingTagline";
 
 /** Keywords highlighted (accent color) inside the intro paragraph. */
-const INTRO_KEYWORDS = ["front-end developer", "7+ years", "clean code", "UX", "Balinex"];
+const INTRO_KEYWORDS = [
+  "Senior Software Engineer",
+  "7+ years",
+  "clean code",
+  "UX",
+  "Balinex",
+];
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

@@ -1,0 +1,1 @@
+export { HobbiesView } from "./HobbiesView";

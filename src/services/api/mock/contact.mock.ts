@@ -2,7 +2,7 @@ import type { ContactData } from "@/features/contact/types";
 
 export const contactMock: ContactData = {
   email: "panahi.projects@gmail.com",
-  location: "Tehran, Iran",
+  location: "Shiraz, Iran",
   timezone: "GMT+3:30 (IRST)",
   socialLinks: [
     {
@@ -23,8 +23,13 @@ export const contactMock: ContactData = {
       icon: "github",
       handle: "@panahi-projects",
     },
+    {
+      label: "Website",
+      href: "https://panahi-projects.ir",
+      icon: "tableau",
+      handle: "panahi-projects.ir",
+    },
     { label: "Medium", href: "#", icon: "medium", handle: "@saeed-panahi" },
-    { label: "Tableau", href: "#", icon: "tableau", handle: "saeed.panahi" },
     { label: "LeetCode", href: "#", icon: "leetcode", handle: "panahi-projects" },
   ],
 };

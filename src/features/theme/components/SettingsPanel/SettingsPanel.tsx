@@ -21,7 +21,7 @@ import { useTheme } from "@/features/theme/hooks/useTheme";
 import { useSettings } from "@/features/theme/hooks/useSettings";
 import { useCopilotPane } from "@/features/layout/components/CopilotPane";
 
-const RESUME_HREF = "/Saeed_Panahi_Resume.pdf";
+const RESUME_HREF = "/assets/saeed-panahi-resume.pdf";
 
 interface QuickAction {
   id: "commandPalette" | "toggleTerminal" | "copilotChat" | "downloadResume" | "toggleFullscreen";

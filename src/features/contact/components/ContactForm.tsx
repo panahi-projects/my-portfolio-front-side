@@ -5,12 +5,31 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { VscCheck } from "react-icons/vsc";
+import { VscCheck, VscError } from "react-icons/vsc";
+import emailjs from "@emailjs/browser";
 import { contact } from "@/content/contact";
+
+/** Owner inbox — submissions are delivered here. */
+const TO_EMAIL = "panahi.projects@gmail.com";
+
+/**
+ * EmailJS configuration, read from public env vars (safe to expose by design —
+ * EmailJS public keys are client-side). See CONTACT_EMAIL_SETUP.md for setup.
+ */
+const EMAILJS = {
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+};
+
+const isEmailJsConfigured = () =>
+  Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
+
+type Status = "idle" | "success" | "error";
 
 export function ContactForm() {
   const t = contact;
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   const schema = useMemo(
     () =>
@@ -30,18 +49,47 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(schema) });
 
-  // Auto-hide the success toast a few seconds after it appears.
+  // Auto-hide the toast a few seconds after it appears.
   useEffect(() => {
-    if (!sent) return;
-    const timer = setTimeout(() => setSent(false), 4000);
+    if (status === "idle") return;
+    const timer = setTimeout(() => setStatus("idle"), 5000);
     return () => clearTimeout(timer);
-  }, [sent]);
+  }, [status]);
 
-  const onSubmit = handleSubmit(async () => {
-    // TODO: Replace with real API call
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    reset();
-    setSent(true);
+  const onSubmit = handleSubmit(async (values) => {
+    const subject = values.subject?.trim() || `Portfolio message from ${values.name}`;
+
+    // Fallback when EmailJS isn't configured: open the user's mail client.
+    if (!isEmailJsConfigured()) {
+      const body = `${values.message}\n\n— ${values.name} (${values.email})`;
+      window.location.assign(
+        `mailto:${TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      );
+      reset();
+      setStatus("success");
+      return;
+    }
+
+    try {
+      await emailjs.send(
+        EMAILJS.serviceId!,
+        EMAILJS.templateId!,
+        {
+          // Common EmailJS template variables — map these in your template.
+          from_name: values.name,
+          reply_to: values.email,
+          email: values.email,
+          subject,
+          message: values.message,
+          to_email: TO_EMAIL,
+        },
+        { publicKey: EMAILJS.publicKey! }
+      );
+      reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   });
 
   const inputStyle = {
@@ -127,8 +175,9 @@ export function ContactForm() {
       </button>
 
       <AnimatePresence>
-        {sent && (
+        {status === "success" && (
           <motion.p
+            key="ok"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
@@ -138,6 +187,20 @@ export function ContactForm() {
           >
             <VscCheck className="h-4 w-4" aria-hidden="true" />
             {t.form.success}
+          </motion.p>
+        )}
+        {status === "error" && (
+          <motion.p
+            key="err"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs"
+            style={{ borderColor: "#ef4444", background: "rgba(239,68,68,0.1)", color: "#ef4444" }}
+            role="alert"
+          >
+            <VscError className="h-4 w-4" aria-hidden="true" />
+            {t.form.error}
           </motion.p>
         )}
       </AnimatePresence>

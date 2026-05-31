@@ -55,14 +55,34 @@ export function SidebarPanel() {
           );
         })}
 
-        {DECORATIVE_FILES.map(({ filename, Icon, iconColor }) => (
+        {DECORATIVE_FILES.map(({ filename, Icon, iconColor, href, download }) => (
           <li key={filename}>
-            <span className="flex items-center gap-2 py-1 ps-6 pe-3 opacity-90">
-              <Icon className="h-4 w-4 shrink-0" style={{ color: iconColor }} aria-hidden="true" />
-              <span className="truncate" title={filename}>
-                {filename}
+            {href ? (
+              <a
+                href={href}
+                download={download}
+                className="flex items-center gap-2 py-1 ps-6 pe-3 opacity-90 transition-colors hover:bg-[var(--color-sidebar-hover)] hover:opacity-100"
+                title={`${filename} — download`}
+              >
+                <Icon
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: iconColor }}
+                  aria-hidden="true"
+                />
+                <span className="truncate">{filename}</span>
+              </a>
+            ) : (
+              <span className="flex items-center gap-2 py-1 ps-6 pe-3 opacity-90">
+                <Icon
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: iconColor }}
+                  aria-hidden="true"
+                />
+                <span className="truncate" title={filename}>
+                  {filename}
+                </span>
               </span>
-            </span>
+            )}
           </li>
         ))}
       </ul>

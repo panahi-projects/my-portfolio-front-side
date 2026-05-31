@@ -39,6 +39,7 @@ export async function SkillsView({ data }: { data: SkillsData }) {
                   name={skill.name}
                   proficiency={skill.proficiency}
                   color={barColor(i)}
+                  icon={skill.icon}
                 />
               ))}
             </div>

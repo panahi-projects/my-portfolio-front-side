@@ -16,6 +16,7 @@ export const contact = {
     required: "required",
     invalidEmail: "enter a valid email",
     success: "Message sent! I'll get back to you soon.",
+    error: "Couldn't send right now — please email me directly.",
   },
-  footer: "// mock submit for now — wired to a real inbox later :)",
+  footer: "// sends straight to my inbox via EmailJS ✉️",
 } as const;

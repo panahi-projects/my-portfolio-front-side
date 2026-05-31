@@ -2,46 +2,46 @@ import type { AboutData } from "@/features/about/types";
 
 export const aboutMock: AboutData = {
   bio:
-    "I'm Saeed Panahi, a seasoned software engineer passionate about building intuitive, " +
-    "user-friendly interfaces. Currently a front-end developer at Balinex, I work with " +
-    "JavaScript, TypeScript, Next.js, React and more. With 7+ years of experience I've " +
-    "collaborated with diverse teams, solved complex problems, and delivered high-quality " +
-    "solutions that meet real user needs.",
+    "I'm Saeed Panahi, a Senior Software Engineer with 7+ years of experience building " +
+    "high-performance, scalable web applications. I'm an expert in React.js, Next.js and " +
+    "TypeScript with a strong focus on clean code, UI/UX collaboration and Agile development. " +
+    "I currently craft the crypto wallet experience at Balinex, and I have a proven history of " +
+    "driving efficiency, modularizing systems and delivering measurable business results.",
   location: "Shiraz, Iran",
   availabilityStatus: "Open to opportunities & collaborations",
   currentFocus: [
     {
       emoji: "⚡",
       title: "Performance-first UIs",
-      description: "Fast, accessible interfaces that feel instant on any device.",
+      description: "Optimizing Core Web Vitals for instant, accessible experiences on any device.",
     },
     {
       emoji: "🧩",
-      title: "Design systems",
-      description: "Reusable, themeable component libraries with strong typing.",
+      title: "Design systems & form builders",
+      description: "Reusable, themeable component libraries and schema-driven UI generators.",
     },
     {
       emoji: "🧪",
       title: "Testing & quality",
-      description: "Confident shipping backed by Jest, Vitest and RTL.",
+      description: "TDD with Jest, Vitest and RTL — keeping coverage above 80%.",
     },
     {
-      emoji: "🚀",
-      title: "Learning in public",
-      description: "Exploring new tools and sharing what I build along the way.",
+      emoji: "🤖",
+      title: "AI-assisted engineering",
+      description: "Exploring AI agents & models to ship better software, faster.",
     },
   ],
   education: [
     {
-      institution: "Self-taught & continuous learning",
-      degree: "Front-end engineering, web platform & system design",
-      period: "Ongoing",
+      institution: "University of Applied Science & Technology, Shiraz",
+      degree: "B.S.E. in Information Technology",
+      period: "2016",
     },
     {
-      institution: "University",
-      degree: "B.Sc. in Computer-related field",
-      period: "Completed",
+      institution: "Pishtazan University",
+      degree: "A.S. in Computer Software Engineering",
+      period: "2014",
     },
   ],
-  cvUrl: "/Saeed_Panahi_Resume.pdf",
+  cvUrl: "/assets/saeed-panahi-resume.pdf",
 };

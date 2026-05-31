@@ -191,16 +191,31 @@ export function MobileNav() {
                   );
                 })}
 
-                {DECORATIVE_FILES.map(({ filename, Icon, iconColor }) => (
+                {DECORATIVE_FILES.map(({ filename, Icon, iconColor, href, download }) => (
                   <li key={filename}>
-                    <span className="flex items-center gap-3 py-2 ps-6 pe-3 opacity-90">
-                      <Icon
-                        className="h-4 w-4 shrink-0"
-                        style={{ color: iconColor }}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{filename}</span>
-                    </span>
+                    {href ? (
+                      <a
+                        href={href}
+                        download={download}
+                        className="flex items-center gap-3 py-2 ps-6 pe-3 opacity-90"
+                      >
+                        <Icon
+                          className="h-4 w-4 shrink-0"
+                          style={{ color: iconColor }}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{filename}</span>
+                      </a>
+                    ) : (
+                      <span className="flex items-center gap-3 py-2 ps-6 pe-3 opacity-90">
+                        <Icon
+                          className="h-4 w-4 shrink-0"
+                          style={{ color: iconColor }}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{filename}</span>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

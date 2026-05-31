@@ -8,18 +8,38 @@ interface SkillBarProps {
   /** 0–100. */
   proficiency: number;
   color: string;
+  /** Icon slug → /assets/logos/<icon>.svg. Optional; falls back to no logo. */
+  icon?: string;
 }
 
-/** A single skill row: name · animated progress bar · percentage.
+/** A single skill row: logo · name · animated progress bar · percentage.
  *  The bar fills from 0 → proficiency the first time it scrolls into view. */
-export function SkillBar({ name, proficiency, color }: SkillBarProps) {
+export function SkillBar({ name, proficiency, color, icon }: SkillBarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
 
   return (
     <div ref={ref} className="flex items-center gap-3">
+      {icon ? (
+        <span
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-md p-1"
+          style={{ background: "#f4f4f5", boxShadow: "0 0 0 1px var(--color-border)" }}
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static decorative logo */}
+          <img
+            src={`/assets/logos/${icon}.svg`}
+            alt=""
+            width={20}
+            height={20}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        </span>
+      ) : null}
+
       <span
-        className="w-24 shrink-0 text-xs leading-tight md:w-28 md:text-sm"
+        className="w-20 shrink-0 text-xs leading-tight md:w-28 md:text-sm"
         style={{ color: "var(--color-editor-text)", opacity: 0.85 }}
       >
         {name}

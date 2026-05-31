@@ -3,27 +3,27 @@ import type { HomeData } from "@/features/home/types";
 export const homeMock: HomeData = {
   name: "Saeed",
   lastName: "Panahi",
-  title: "Front-end Developer",
+  title: "Senior Software Engineer",
   tagline: [
-    "Building intelligent UIs",
+    "Building high-performance UIs",
     "Crafting clean, maintainable code",
     "Shipping delightful user experiences",
     "Turning ideas into interfaces",
-    "Consulting on software architecture",
+    "Optimizing Core Web Vitals",
   ],
   intro:
-    "I'm a front-end developer with 7+ years of experience building intuitive, " +
+    "I'm a Senior Software Engineer with 7+ years of experience building intuitive, " +
     "performant interfaces. I work at the intersection of clean code and great UX, " +
-    "currently crafting production UIs at Balinex.",
+    "currently crafting the crypto wallet experience at Balinex.",
   roleChips: [
     { label: "Senior Software Engineer", dotColor: "#c084fc" },
+    { label: "Front-End Developer", dotColor: "#4ade80" },
     { label: "Full-Stack Developer", dotColor: "#f59e0b" },
-    { label: "Frontend Developer", dotColor: "#4ade80" },
-    { label: "JS · TS · React", dotColor: "#38bdf8" },
+    { label: "JS · TS · React · Next.js", dotColor: "#38bdf8" },
     { label: "Balinex", isCompany: true },
   ],
   ctaButtons: [
-    { label: "Projects", href: "#projects", variant: "filled", icon: "folder" },
+    { label: "Projects", href: "/projects", variant: "filled", icon: "folder" },
     { label: "About Me", href: "/about", variant: "outline", icon: "account" },
     { label: "Contact", href: "/contact", variant: "outline", icon: "mail" },
   ],
@@ -34,17 +34,15 @@ export const homeMock: HomeData = {
       href: "https://www.linkedin.com/in/saeed-panahi-developer92/",
       icon: "linkedin",
     },
+    { label: "Website", href: "https://panahi-projects.ir", icon: "tableau" },
     { label: "Medium", href: "#", icon: "medium" },
-    { label: "Tableau", href: "#", icon: "tableau" },
     { label: "LeetCode", href: "#", icon: "leetcode" },
-    { label: "Instagram", href: "#", icon: "instagram" },
     { label: "Email", href: "mailto:panahi.projects@gmail.com", icon: "email" },
-    { label: "YouTube", href: "#", icon: "youtube" },
   ],
   stats: [
     { value: "7+", label: "Years" },
-    { value: "10+", label: "Projects" },
+    { value: "20+", label: "Projects" },
+    { value: "800%", label: "Sales Lifted" },
     { value: "∞", label: "Curiosity" },
-    { value: "↑", label: "Always Learning" },
   ],
 };

@@ -1,8 +1,24 @@
 import type { ComponentType, SVGAttributes } from "react";
-import { SiReact, SiHtml5, SiJavascript, SiTypescript, SiCss, SiMarkdown } from "react-icons/si";
+import {
+  SiReact,
+  SiHtml5,
+  SiJavascript,
+  SiTypescript,
+  SiCss,
+  SiMarkdown,
+  SiPrettier,
+} from "react-icons/si";
 import { VscJson, VscFilePdf } from "react-icons/vsc";
 
-export type PageKey = "home" | "about" | "skills" | "experience" | "contact";
+export type PageKey =
+  | "home"
+  | "about"
+  | "skills"
+  | "experience"
+  | "projects"
+  | "contact"
+  | "readme"
+  | "hobbies";
 
 export type IconComponent = ComponentType<SVGAttributes<SVGElement>>;
 
@@ -60,6 +76,15 @@ export const PAGES: readonly PageMeta[] = [
     navKey: "experience",
   },
   {
+    key: "projects",
+    filename: "projects.js",
+    href: "/projects",
+    language: "JavaScript",
+    Icon: SiJavascript,
+    iconColor: "#facc15",
+    navKey: "projects",
+  },
+  {
     key: "contact",
     filename: "contact.css",
     href: "/contact",
@@ -68,23 +93,50 @@ export const PAGES: readonly PageMeta[] = [
     iconColor: "#1572b6",
     navKey: "contact",
   },
+  {
+    key: "readme",
+    filename: "README.md",
+    href: "/readme",
+    language: "Markdown",
+    Icon: SiMarkdown,
+    iconColor: "#519aba",
+    navKey: "readme",
+  },
+  {
+    key: "hobbies",
+    filename: "passions.tsx",
+    href: "/hobbies",
+    language: "TypeScript React",
+    Icon: SiPrettier,
+    iconColor: "#f7b93e",
+    navKey: "hobbies",
+  },
 ];
 
 /**
  * Decorative file entries that appear in the sidebar tree alongside the
- * navigable pages. They're not routes, so clicking does nothing — they exist
- * to fill out the "filesystem" visual of a real editor.
+ * navigable pages. They're not routes. Most are inert (they exist to fill out
+ * the editor's "filesystem" visual), but an entry with `href` renders as a
+ * link — used for the downloadable résumé.
  */
 export interface DecorativeFile {
   filename: string;
   Icon: IconComponent;
   iconColor: string;
+  /** When set, the row renders as an anchor instead of inert text. */
+  href?: string;
+  /** When true (with `href`), the anchor downloads the target file. */
+  download?: boolean;
 }
 
 export const DECORATIVE_FILES: readonly DecorativeFile[] = [
-  { filename: "projects.js", Icon: SiJavascript, iconColor: "#facc15" },
-  { filename: "README.md", Icon: SiMarkdown, iconColor: "#519aba" },
-  { filename: "Saeed_Panahi_Resume.pdf", Icon: VscFilePdf, iconColor: "#ec4144" },
+  {
+    filename: "saeed-panahi-resume.pdf",
+    Icon: VscFilePdf,
+    iconColor: "#ec4144",
+    href: "/assets/saeed-panahi-resume.pdf",
+    download: true,
+  },
 ];
 
 /** Lookup a page by route path. Falls back to home. */

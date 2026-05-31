@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#hg)"/>
+  <g opacity="0.15" fill="#ffffff">
+    <circle cx="480" cy="120" r="140"/><circle cx="120" cy="500" r="160"/>
+  </g>
+  <text x="300" y="300" font-size="180" text-anchor="middle" dominant-baseline="central">🎮</text>
+  <text x="300" y="500" font-family="monospace" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="0.92">Gaming</text>
+</svg>

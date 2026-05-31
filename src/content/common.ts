@@ -14,7 +14,10 @@ export const common = {
     about: "About",
     skills: "Skills",
     experience: "Experience",
+    projects: "Projects",
     contact: "Contact",
+    readme: "README",
+    hobbies: "Passions",
   },
   menu: {
     file: "File",

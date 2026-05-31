@@ -34,6 +34,21 @@ jest.mock("next/link", () => {
 // jsdom doesn't implement scrollIntoView; the Copilot panes call it on new messages.
 window.HTMLElement.prototype.scrollIntoView = jest.fn();
 
+// jsdom lacks matchMedia, which embla-carousel queries on init (Projects page).
+Object.defineProperty(window, "matchMedia", {
+  writable: true,
+  value: (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+    dispatchEvent: jest.fn(),
+  }),
+});
+
 // jsdom lacks IntersectionObserver / ResizeObserver, which framer-motion's
 // useInView (skill bars) and other observers rely on. Provide inert stubs.
 class MockObserver {

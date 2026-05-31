@@ -6,13 +6,13 @@ import type { AboutData } from "@/features/about/types";
 /** Keywords highlighted (accent) inside the bio paragraph. */
 const BIO_KEYWORDS = [
   "Saeed Panahi",
-  "front-end developer",
+  "Senior Software Engineer",
   "Balinex",
   "7+ years",
   "JavaScript",
   "TypeScript",
   "Next.js",
-  "React",
+  "React.js",
 ];
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

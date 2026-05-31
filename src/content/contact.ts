@@ -16,6 +16,7 @@ export const contact = {
     required: "required",
     invalidEmail: "enter a valid email",
     success: "Message sent! I'll get back to you soon.",
+    error: "Something went wrong sending your message. Please try again.",
   },
-  footer: "// mock submit for now — wired to a real inbox later :)",
+  footer: "// submissions are stored securely — I'll reply by email :)",
 } as const;

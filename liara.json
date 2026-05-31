@@ -7,7 +7,7 @@
   "disks": [
     {
       "name": "my-portfolio-disk",
-      "mountTo": "path/to/folder"
+      "mountTo": "/app/db"
     }
   ]
 }

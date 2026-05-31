@@ -1,8 +1,16 @@
 import type { SkillsData } from "@/features/skills/types";
-import { skillsMock } from "./mock/skills.mock";
+import type { SkillRecord } from "@/lib/types/entities";
+import { groupSkillsByCategory } from "@/lib/mappers/skills.mapper";
+import { apiGet } from "./client";
 
-/** Returns the Skills page data. */
+/**
+ * Returns the Skills page data from the skills API.
+ * Fetches the full set (sorted by sort_order) and regroups into categories —
+ * the shape the Skills view expects.
+ */
 export async function getSkillsData(): Promise<SkillsData> {
-  // TODO: Replace with real API call
-  return skillsMock;
+  const skills = await apiGet<SkillRecord[]>(
+    "/api/v1/skills?limit=50&sort=sort_order&order=asc"
+  );
+  return groupSkillsByCategory(skills);
 }

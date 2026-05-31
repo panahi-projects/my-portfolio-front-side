@@ -1,8 +1,10 @@
 import type { HomeData } from "@/features/home/types";
-import { homeMock } from "./mock/home.mock";
+import type { ProfileRecord } from "@/lib/types/entities";
+import { profileToHomeData } from "@/lib/mappers/profile.mapper";
+import { apiGet } from "./client";
 
-/** Returns the Home page data. */
+/** Returns the Home page data from the profile API. */
 export async function getHomeData(): Promise<HomeData> {
-  // TODO: Replace with real API call
-  return homeMock;
+  const profile = await apiGet<ProfileRecord>("/api/v1/profile");
+  return profileToHomeData(profile);
 }

@@ -11,6 +11,7 @@ import { contact } from "@/content/contact";
 export function ContactForm() {
   const t = contact;
   const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const schema = useMemo(
     () =>
@@ -37,11 +38,30 @@ export function ContactForm() {
     return () => clearTimeout(timer);
   }, [sent]);
 
-  const onSubmit = handleSubmit(async () => {
-    // TODO: Replace with real API call
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    reset();
-    setSent(true);
+  // Auto-hide the error toast as well.
+  useEffect(() => {
+    if (!failed) return;
+    const timer = setTimeout(() => setFailed(false), 5000);
+    return () => clearTimeout(timer);
+  }, [failed]);
+
+  const onSubmit = handleSubmit(async (values) => {
+    setFailed(false);
+    try {
+      const res = await fetch("/api/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
+        throw new Error(json?.error ?? "Failed to send message.");
+      }
+      reset();
+      setSent(true);
+    } catch {
+      setFailed(true);
+    }
   });
 
   const inputStyle = {
@@ -138,6 +158,21 @@ export function ContactForm() {
           >
             <VscCheck className="h-4 w-4" aria-hidden="true" />
             {t.form.success}
+          </motion.p>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {failed && (
+          <motion.p
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            className="rounded-md border px-3 py-2 text-xs"
+            style={{ borderColor: "#ef4444", background: "rgba(239,68,68,0.1)", color: "#ef4444" }}
+            role="alert"
+          >
+            {t.form.error}
           </motion.p>
         )}
       </AnimatePresence>

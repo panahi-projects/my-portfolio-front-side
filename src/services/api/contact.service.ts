@@ -1,8 +1,10 @@
 import type { ContactData } from "@/features/contact/types";
-import { contactMock } from "./mock/contact.mock";
+import type { ContactRecord } from "@/lib/types/entities";
+import { contactToContactData } from "@/lib/mappers/contact.mapper";
+import { apiGet } from "./client";
 
-/** Returns the Contact page data. */
+/** Returns the Contact page data from the contact API. */
 export async function getContactData(): Promise<ContactData> {
-  // TODO: Replace with real API call
-  return contactMock;
+  const contact = await apiGet<ContactRecord>("/api/v1/contact");
+  return contactToContactData(contact);
 }

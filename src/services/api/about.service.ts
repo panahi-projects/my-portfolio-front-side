@@ -1,8 +1,10 @@
 import type { AboutData } from "@/features/about/types";
-import { aboutMock } from "./mock/about.mock";
+import type { AboutRecord } from "@/lib/types/entities";
+import { aboutToAboutData } from "@/lib/mappers/about.mapper";
+import { apiGet } from "./client";
 
-/** Returns the About page data. */
+/** Returns the About page data from the about API. */
 export async function getAboutData(): Promise<AboutData> {
-  // TODO: Replace with real API call
-  return aboutMock;
+  const about = await apiGet<AboutRecord>("/api/v1/about");
+  return aboutToAboutData(about);
 }

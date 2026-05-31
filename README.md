@@ -18,6 +18,8 @@ A personal portfolio for **Saeed Panahi**, styled as a **VS Code editor**: title
 | **framer-motion**                      | Pane slide-ins, drawer transitions, scroll-in skill bars.                  |
 | **react-hook-form + zod**              | Typed, validated contact form.                                             |
 | **zustand**                            | Available for future client state (not yet used).                          |
+| **better-sqlite3**                     | Synchronous, file-based SQLite for the `/api/v1` backend (Liara-disk persisted). |
+| **jsonwebtoken + bcryptjs**            | Admin auth: bcrypt-hashed password, signed JWT in an HttpOnly cookie.      |
 | **Jest + React Testing Library**       | Unit tests for chrome, theme, Copilot, pages, and services.                |
 
 ---
@@ -91,18 +93,64 @@ Themes are pure CSS. Each lives in `src/styles/themes/<id>.css` scoped under `[d
 
 All visible strings come from `useTranslations` (client) / `getTranslations` (server) over the namespaces `common`, `home`, `about`, `skills`, `experience`, `contact` — each mirrored in `en/` and `fa/`. The settings panel switches locale via the localized `useRouter().replace(pathname, { locale })`. Use **logical CSS only** (`start`/`end`, `ms-*`, `ps-*`, `borderInlineStart`) so Farsi mirrors automatically; framer-motion `x` slides use the `useDirection()` hook to flip.
 
-### Swap mock → real API
+### Data: real REST API (SQLite)
 
-Each page reads from `src/services/api/<page>.service.ts`:
+Public pages now read from a real REST API at **`/api/v1/*`**, backed by a
+persistent SQLite database (`better-sqlite3`). The page service layer
+(`src/services/api/<page>.service.ts`) fetches the API and maps the response to
+the UI types:
 
 ```ts
 export async function getHomeData(): Promise<HomeData> {
-  // TODO: Replace with real API call
-  return homeMock;
+  const profile = await apiGet<ProfileRecord>("/api/v1/profile");
+  return profileToHomeData(profile);
 }
 ```
 
-Replace the body with a `fetch`/SDK call that returns the same typed shape (`HomeData`, `AboutData`, …). Nothing in the UI changes — the types are the contract.
+The backend is layered and DB-agnostic above the repository (`src/lib/`):
+
+```
+src/lib/
+├── db/            # SQLite singleton, migrations, first-run seed
+├── repositories/  # all SQL (swap this layer to change databases)
+├── services/      # business logic, DB-agnostic
+├── mappers/       # DB row ⇄ frontend-type adapters
+├── middleware/    # auth + validation helpers
+└── http/          # response envelope, pagination, params
+src/proxy.ts       # guards non-GET /api/v1/* with the admin token
+```
+
+The database **auto-migrates and auto-seeds from the existing mock layer** on
+first request, so the site shows real data immediately after the first deploy.
+The mock files (`src/services/api/mock/*`) are now the seed source only.
+
+Full endpoint reference: **[`API.md`](./API.md)**.
+
+### Admin auth & environment
+
+Write endpoints (`POST`/`PUT`/`PATCH`/`DELETE`) require an admin JWT cookie;
+public `GET`s need nothing. Configure these env vars (copy `.env.example` →
+`.env.local`):
+
+| Variable              | Purpose                                                |
+| --------------------- | ------------------------------------------------------ |
+| `ADMIN_EMAIL`         | The single admin account's email.                      |
+| `ADMIN_PASSWORD_HASH` | **bcrypt** hash of the admin password (escape `$`→`\$`).|
+| `JWT_SECRET`          | Random 64-char string used to sign the admin token.    |
+| `NEXT_PUBLIC_BASE_URL`| Absolute origin the server uses to call its own API.   |
+
+Generate the password hash:
+
+```bash
+node scripts/hash-password.mjs "your-password"
+# paste the output into ADMIN_PASSWORD_HASH, escaping every $ as \$
+```
+
+> ⚠️ In `.env` files, `$` triggers variable expansion — a bcrypt hash like
+> `$2b$10$…` **must** be written as `\$2b\$10\$…` or login will fail.
+
+Log in with `POST /api/v1/auth/login` (`{ email, password }`) to receive the
+cookie; the admin UI itself is a separate, later stage.
 
 ---
 
@@ -114,4 +162,23 @@ Replace the body with a `fetch`/SDK call that returns the same typed shape (`Hom
 
 ## Deployment
 
-Standard Next.js app — deploy to any Node host or Vercel. `npm run build` then `npm start`. The host's `PORT` is respected by `next start`. There are no required runtime env vars (data is mocked); add them when wiring a real API.
+Standard Next.js app — `npm run build` then `npm start` (the host's `PORT` is
+respected). Set the env vars from [Admin auth & environment](#admin-auth--environment)
+in your host. Assumes a persistent Node process (`next start`); the SQLite
+approach is **not** serverless-compatible.
+
+### Database — Liara Deployment
+
+This app uses SQLite via `better-sqlite3`. No external database service is needed.
+
+**In the Liara dashboard:**
+
+1. Go to your app → Disks tab
+2. Create a new disk (1 GB is sufficient for a portfolio)
+3. Mount it at path: `/app/db`
+
+The `portfolio.db` file is created automatically at `<cwd>/db/portfolio.db` on
+first startup (in production `<cwd>` is `/app`, so it lands on the mounted
+disk). All data persists across deploys and restarts. The `db/` directory's
+`.gitignore` keeps the `*.db*` files out of git. `liara.json` already declares a
+disk mounted at `/app/db`.

@@ -1,0 +1,5 @@
+# The SQLite database lives here (mounted as a Liara Disk in production).
+# Never commit the data files — only this .gitignore keeps the dir in git.
+*.db
+*.db-shm
+*.db-wal

@@ -15,7 +15,12 @@ export const metadata: Metadata = {
   // Resolves relative `openGraph`/`canonical`/`images` URLs to absolute ones.
   metadataBase: new URL(SITE_URL),
   // Site-wide default share card — every route without its own metadata inherits this.
-  ...pageMetadata({ title: SITE.title, description: SITE.description, path: "/" }),
+  ...pageMetadata({
+    title: SITE.title,
+    description: SITE.description,
+    descriptionFa: SITE.descriptionFa,
+    path: "/",
+  }),
   // The title template must win over the spread above so child pages get the
   // "· Saeed Panahi" suffix (and `default` covers routes like 404).
   title: { default: SITE.title, template: SITE.titleTemplate },

@@ -60,9 +60,9 @@ export const SITE = {
   ],
   /** The social-share preview image (homepage screenshot). ~1.91:1 is ideal; this is close. */
   ogImage: {
-    url: "/assets/images/desktop-view.png",
-    width: 1919,
-    height: 908,
+    url: "/assets/images/desktop-view.webp",
+    width: 1200,
+    height: 600,
     alt: "Saeed Panahi's VS Code-themed developer portfolio",
   },
   locale: "en_US",

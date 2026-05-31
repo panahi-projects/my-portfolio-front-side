@@ -82,17 +82,12 @@ export function AboutContent({ data }: { data: AboutData }) {
         style={cardStyle}
       >
         <motion.div
-          className="absolute -top-8 right-4 md:hidden lg:flex"
+          className="absolute -top-8 right-4"
           initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
           animate={{ opacity: 0.25, scale: 1, rotate: 0 }}
           transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
         >
-          <Image
-            src={"/assets/images/my-photo-1.png"}
-            alt="my-photo"
-            width={360}
-            height={360}
-          />
+          <Image src={"/assets/images/my-photo.webp"} alt="my-photo" width={360} height={360} />
         </motion.div>
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
           <span className="flex items-center gap-1.5">

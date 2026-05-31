@@ -2,7 +2,7 @@
 
 A personal portfolio for **Saeed Panahi**, styled as a **VS Code editor**: title bar, menu bar, activity bar, file-tree sidebar, editor tabs, status bar, a mock **Copilot** chat pane, a settings panel with live theme switching, and full **English / Farsi (RTL)** localization.
 
-![Home page](public/assets/images/desktop-view.png)
+![Home page](public/assets/images/desktop-view.webp)
 
 ---
 

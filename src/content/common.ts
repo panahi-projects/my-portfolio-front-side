@@ -95,6 +95,11 @@ export const common = {
   search: {
     placeholder: "Search files, commands, settings…",
   },
+  desktopSuggest: {
+    title: "Psst… try me on desktop! 🖥️",
+    body: "This portfolio is dressed up like VS Code — it really shines on a bigger screen. Grab a laptop for the full-fat experience (tabs, sidebar, Copilot & all the shiny bits).",
+    dismiss: "Got it, I'll survive 👍",
+  },
   sidebar: {
     portfolio: "PORTFOLIO",
     explorer: "EXPLORER",

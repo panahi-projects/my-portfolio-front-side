@@ -7,6 +7,7 @@ import { TabsBar } from "./TabsBar";
 import { StatusBar } from "./StatusBar";
 import { MobileNav } from "./MobileNav";
 import { CopilotPane, CopilotPaneMobile } from "./CopilotPane";
+import { DesktopSuggestPopup } from "./DesktopSuggestPopup";
 import { SettingsPanel } from "@/features/theme/components/SettingsPanel";
 
 /**
@@ -25,6 +26,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Mobile Copilot — full-screen overlay; hidden on desktop */}
       <CopilotPaneMobile />
+
+      {/* Mobile-only one-time nudge toward the desktop experience */}
+      <DesktopSuggestPopup />
 
       {/* Settings — desktop dropdown + mobile drawer (renders both, breakpoint-gated) */}
       <SettingsPanel />

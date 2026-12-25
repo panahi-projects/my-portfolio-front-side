@@ -28,7 +28,6 @@ export const hobbiesMock: HobbiesData = {
     { emoji: "📚", title: "Reading", description: "Tech, design & the occasional novel." },
     { emoji: "🎮", title: "Gaming", description: "Unwinding one level at a time." },
     { emoji: "🌱", title: "Learning", description: "Always chasing the next new thing." },
-    { emoji: "📷", title: "Photography", description: "Catching light when it's right." },
     { emoji: "🎧", title: "Music", description: "A soundtrack for every commit." },
   ],
 };

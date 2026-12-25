@@ -277,7 +277,6 @@ export const persian = {
       { emoji: "📚", title: "مطالعه", description: "فناوری، طراحی و گاهی هم رمان." },
       { emoji: "🎮", title: "بازی", description: "هر مرحله کمی از خستگی‌ام کم می‌کند." },
       { emoji: "🌱", title: "یادگیری", description: "همیشه دنبال تجربه‌ای تازه‌ام." },
-      { emoji: "📷", title: "عکاسی", description: "ثبت لحظه‌ای که نور درست می‌تابد." },
       { emoji: "🎧", title: "موسیقی", description: "برای هر کامیت یک آهنگ." },
     ],
   } satisfies typeof hobbiesMock,

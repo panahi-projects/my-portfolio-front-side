@@ -1,4 +1,4 @@
-import { renderWithProviders, screen } from "@/test-utils/render";
+import { fireEvent, renderWithProviders, screen } from "@/test-utils/render";
 
 import { HomeHero } from "@/features/home/components/HomeHero";
 import { AboutView } from "@/features/about/components/AboutView";
@@ -15,6 +15,7 @@ import { skillsMock } from "@/services/api/mock/skills.mock";
 import { experienceMock } from "@/services/api/mock/experience.mock";
 import { contactMock } from "@/services/api/mock/contact.mock";
 import { projectsMock } from "@/services/api/mock/projects.mock";
+import { persian } from "@/services/api/fa";
 import { hobbiesMock } from "@/services/api/mock/hobbies.mock";
 
 describe("page views render with mock data", () => {
@@ -63,8 +64,37 @@ describe("page views render with mock data", () => {
   it("Projects", async () => {
     renderWithProviders(await ProjectsView({ data: projectsMock }));
     expect(screen.getByRole("heading", { name: "Projects" })).toBeInTheDocument();
-    expect(screen.getByText("Those who trusted me!")).toBeInTheDocument();
-    expect(screen.getByText(projectsMock.projects[0].title)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Brands I’ve worked with" })).toBeInTheDocument();
+    for (const brand of projectsMock.trustedBy) {
+      const website = screen.getByRole("link", { name: `${brand.name} ${brand.description}` });
+      expect(website).toHaveAttribute("href", brand.href);
+      expect(website.querySelector("img")).toHaveAttribute("src", brand.logo);
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Pause brand animation" }));
+    expect(screen.getByRole("button", { name: "Play brand animation" })).toBeInTheDocument();
+    const list = screen.getByRole("button", { name: "List view" });
+    fireEvent.click(list);
+    expect(list).toHaveAttribute("aria-pressed", "true");
+    for (const project of projectsMock.projects) {
+      const link = screen.getByText(project.title).closest("a");
+      if (project.href === "#") expect(link).toBeNull();
+      else expect(link).toHaveAttribute("href", project.href);
+    }
+  });
+
+  it("localizes brand descriptions and project details while retaining the same links", () => {
+    renderWithProviders(<ProjectsView data={persian.projects} locale="fa" />);
+    for (const { name, description, href } of persian.projects.trustedBy) {
+      expect(description).toMatch(/[آ-ی]/);
+      expect(screen.getByRole("link", { name: `${name} ${description}` })).toHaveAttribute(
+        "href",
+        href
+      );
+    }
+    for (const project of persian.projects.projects) {
+      expect(project.subtitle).toMatch(/[آ-ی]/);
+      expect(screen.getByText(project.title)).toBeInTheDocument();
+    }
   });
 
   it("README", async () => {

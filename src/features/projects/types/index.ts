@@ -1,10 +1,15 @@
-/** Data contract for the Projects page. */
+import type { projects } from "@/content/projects";
+
+export type ProjectLabels = { [K in keyof typeof projects]: string };
 
 export interface TrustedBy {
   /** Company / client name. */
   name: string;
-  /** Path to a logo under /public, e.g. "/assets/trusted/balinex.svg". */
+  description: string;
+  href: string;
   logo: string;
+  color: string;
+  surface?: string;
 }
 
 export interface Project {
@@ -14,8 +19,8 @@ export interface Project {
   title: string;
   /** One-line subtitle. */
   subtitle: string;
-  /** Path to the cover image under /public. */
-  image: string;
+  /** Optional cover under /public, overriding the project's illustration. */
+  image?: string;
   /** Where clicking the card leads. External URL or "#". */
   href: string;
   /** Short tag/category badge, e.g. "Crypto". */

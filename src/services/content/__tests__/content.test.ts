@@ -37,6 +37,20 @@ it("round-trips the editable fields for every section and locale", async () => {
   }
 });
 
+it("edits localized brand descriptions and validates brand links", async () => {
+  const { form, revision } = await formFor("en", "projects");
+  form.set("trustedBy.0.description", "Exchange platform");
+  form.set("trustedBy.0.href", "javascript:alert(1)");
+  expect(await saveSection("en", "projects", revision, form)).toMatchObject({ error: "invalid" });
+  form.set("trustedBy.0.href", "https://example.com");
+  expect(await saveSection("en", "projects", revision, form)).toBeNull();
+  expect((await getContent("en", "projects")).trustedBy[0]).toMatchObject({
+    description: "Exchange platform",
+    href: "https://example.com",
+  });
+  expect(await getContent("fa", "projects")).toEqual(defaults.fa.projects);
+});
+
 it("preserves the other language and rejects a concurrent stale save", async () => {
   const { form, revision } = await formFor("fa", "home");
   form.set("name", "نام جدید");

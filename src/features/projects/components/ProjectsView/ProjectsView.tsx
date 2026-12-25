@@ -1,70 +1,45 @@
+import { VscCode } from "react-icons/vsc";
 import type { Locale } from "@/content/locale";
 import { fa } from "@/content/fa";
 import { projects } from "@/content/projects";
 import type { ProjectsData } from "@/features/projects/types";
-import { TrustedBySlider } from "@/features/projects/components/TrustedBySlider";
-import { ProjectsBackground } from "@/features/projects/components/ProjectsBackground";
-import { ProjectCard } from "@/features/projects/components/ProjectCard";
+import { TrustedBySlider } from "../TrustedBySlider";
+import { ProjectCard } from "../ProjectCard";
+import { ProjectGallery } from "../ProjectGallery";
+import styles from "./ProjectsView.module.css";
 
-export async function ProjectsView({
-  data,
-  locale = "en",
-}: {
-  data: ProjectsData;
-  locale?: Locale;
-}) {
+export function ProjectsView({ data, locale = "en" }: { data: ProjectsData; locale?: Locale }) {
   const t = locale === "fa" ? fa.projects : projects;
   return (
-    <div className="relative">
-      <ProjectsBackground />
-
-      <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">
-        {/* JS code-comment banner */}
-        <p className="font-mono text-sm text-green-400 md:text-base">{t.banner}</p>
-
-        {/* Heading + subtitle */}
-        <h1
-          className="mt-4 text-4xl font-bold tracking-tight md:text-6xl"
-          style={{ color: "var(--color-editor-text)" }}
-        >
-          {t.title}
-        </h1>
-        <p className="mt-2 font-mono text-sm opacity-50 md:text-base">{`// ${t.subtitle}`}</p>
-
-        {/* Trusted-by slider */}
-        <section className="mt-10">
-          <h2
-            className="text-2xl font-bold tracking-tight md:text-3xl"
-            style={{ color: "var(--color-editor-text)" }}
-          >
-            {t.trustedByTitle}
-          </h2>
-          <p className="mt-1 mb-4 font-mono text-xs opacity-50">{t.trustedBySubtitle}</p>
-          <TrustedBySlider items={data.trustedBy} />
-        </section>
-
-        {/* Project cards grid */}
-        <section className="mt-12">
-          <h2
-            className="font-mono text-sm font-semibold tracking-widest uppercase"
-            style={{ color: "var(--color-accent)" }}
-          >
-            {t.selectedWork}
-          </h2>
-          <div className="mt-2 h-px" style={{ background: "var(--color-border)" }} />
-
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {data.projects.map((project, i) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={i}
-                actionLabel={t.viewProject}
-              />
-            ))}
+    <div className="@container mx-auto w-full max-w-6xl px-5 pt-4 pb-12 md:px-10">
+      <header className="flex min-h-36 items-center justify-between gap-4 py-6 @2xl:min-h-44">
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight @2xl:text-6xl">
+            {t.title}
+            <span aria-hidden className="text-[var(--color-accent)]">
+              _
+            </span>
+          </h1>
+          <p className="text-sidebar-fg mt-3 max-w-lg text-sm leading-relaxed text-balance @2xl:text-base">
+            {t.subtitle}
+          </p>
+        </div>
+        <div aria-hidden className={styles.art} dir="ltr">
+          <div className={styles.folder}>
+            <span />
+            <span />
+            <div>
+              <VscCode />
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </header>
+      <TrustedBySlider items={data.trustedBy} labels={t} />
+      <ProjectGallery labels={t}>
+        {data.projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} viewProject={t.viewProject} />
+        ))}
+      </ProjectGallery>
     </div>
   );
 }

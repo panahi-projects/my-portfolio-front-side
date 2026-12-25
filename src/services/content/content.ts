@@ -54,6 +54,8 @@ const editable: Record<TextSection, string[]> = {
   ],
   projects: [
     "trustedBy.name",
+    "trustedBy.description",
+    "trustedBy.href",
     "projects.title",
     "projects.subtitle",
     "projects.href",

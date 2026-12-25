@@ -100,7 +100,7 @@ export const projectsMock: ProjectsData = {
       slug: "balinex-wallet",
       title: "Balinex Exchange",
       subtitle:
-        "I built the wallet experience and worked on customer profiles and the admin panel.",
+        "I redesigned the customer and admin panels, including a new profile and dashboard.",
       href: "https://www.balinex.com/",
       tag: "Crypto",
       tech: ["React", "Next.js", "TypeScript"],
@@ -203,10 +203,10 @@ export const projectsMock: ProjectsData = {
       slug: "tecnotree-migration",
       title: "Tecnotree Infrastructure Migration",
       subtitle:
-        "I helped the team migrate from Ericsson to Huawei infrastructure and design new workflows.",
+        "I helped migrate from Ericsson to Huawei infrastructure and designed over half of the business workflows in n8n.",
       href: "https://www.tecnotree.com/",
       tag: "Telecom",
-      tech: ["Ericsson", "Huawei"],
+      tech: ["Ericsson", "Huawei", "n8n"],
       accent: "#6555df",
     },
     {

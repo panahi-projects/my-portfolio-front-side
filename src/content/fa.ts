@@ -25,8 +25,9 @@ export const fa = {
   } satisfies Translation<typeof skills>,
   experience: {
     title: "سوابق کاری",
-    subtitle: "مسیر حرفه‌ای من",
-    banner: "// experience.ts — مسیر حرفه‌ای من",
+    subtitle: "بیش از هشت سال تجربه در توسعهٔ نرم‌افزار برای فین‌تک، مخابرات و تجارت الکترونیک.",
+    banner:
+      "// experience.ts — بیش از هشت سال تجربه در توسعهٔ نرم‌افزار برای فین‌تک، مخابرات و تجارت الکترونیک.",
     interfaceLine: "از اولین تجربهٔ کاری تا امروز",
     present: "تاکنون",
   } satisfies Translation<typeof experience>,

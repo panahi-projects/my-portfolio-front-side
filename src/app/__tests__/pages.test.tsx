@@ -60,6 +60,9 @@ describe("page views render with mock data", () => {
     expect(screen.getByRole("heading", { name: "Experience" })).toBeInTheDocument();
     expect(screen.getAllByText(/Balinex/).length).toBeGreaterThan(0);
     expect(screen.getAllByText("Next.js").length).toBeGreaterThan(0);
+    expect(screen.getByText("Senior Software Developer / Flow Designer")).toBeInTheDocument();
+    expect(screen.getByText("n8n")).toBeInTheDocument();
+    expect(screen.getByText("Tecnotree Finland")).toBeInTheDocument();
   });
 
   it("Contact", async () => {

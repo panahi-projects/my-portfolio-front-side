@@ -2,6 +2,7 @@
 
 export interface ExperienceItem {
   company: string;
+  brand?: { logo: string; surface?: string; color: string };
   role: string;
   /** ISO-ish start, e.g. "2022-01". */
   startDate: string;

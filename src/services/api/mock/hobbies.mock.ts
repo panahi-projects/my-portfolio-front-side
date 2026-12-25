@@ -1,15 +1,44 @@
 import type { HobbiesData } from "@/features/hobbies/types";
 
+const art = "/assets/hobbies/my-paintings";
+
 export const hobbiesMock: HobbiesData = {
   intro:
     "When the laptop closes, the fun begins. I paint to quiet my mind, chase good food " +
     "around the city, dream up the next trip, and tinker with anything that sparks curiosity. " +
     "Here's a little of the non-code me. 💜",
   paintings: [
-    { title: "Sunset Strokes", image: "/assets/hobbies/painting-1.svg" },
-    { title: "Abstract Blue", image: "/assets/hobbies/painting-2.svg" },
-    { title: "Mountain Calm", image: "/assets/hobbies/painting-3.svg" },
-    { title: "Night Bloom", image: "/assets/hobbies/painting-4.svg" },
+    {
+      title: "Colorful Horse",
+      images: [`${art}/horse/painting.webp`, `${art}/horse/room.webp`],
+    },
+    {
+      title: "Man in Stripes",
+      images: [
+        `${art}/black-man/painting.webp`,
+        `${art}/black-man/front.webp`,
+        `${art}/black-man/angle.webp`,
+      ],
+    },
+    { title: "Woman and Cat", images: [`${art}/woman-and-cat.webp`] },
+    {
+      title: "Zebra",
+      images: [`${art}/zebra/painting.webp`, `${art}/zebra/studio.webp`],
+    },
+    {
+      title: "Painted Discs",
+      images: [
+        `${art}/disks/framed.webp`,
+        `${art}/disks/detail.webp`,
+        `${art}/disks/music-room.webp`,
+        `${art}/disks/room.webp`,
+      ],
+    },
+    {
+      title: "Horse in Red and Gold",
+      images: [`${art}/horse-2/front.webp`, `${art}/horse-2/angle.webp`],
+    },
+    { title: "Red Diptych", images: [`${art}/red-diptych.webp`] },
   ],
   foods: [
     { name: "Pizza", emoji: "🍕", note: "Extra cheese, always. No debate." },

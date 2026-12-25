@@ -137,6 +137,14 @@ describe("page views render with mock data", () => {
   it("Passions / Hobbies", async () => {
     renderWithProviders(await HobbiesView({ data: hobbiesMock }));
     expect(screen.getByRole("heading", { name: "Passions" })).toBeInTheDocument();
-    expect(screen.getByText(hobbiesMock.paintings[0].title)).toBeInTheDocument();
+    const { paintings } = hobbiesMock;
+    const images = paintings.flatMap((painting) => painting.images);
+    expect(new Set(images).size).toBe(15);
+    for (const src of images) expect(src).toMatch(/^\/assets\/hobbies\/my-paintings\/.+\.webp$/);
+    for (const [i, painting] of paintings.entries()) {
+      expect(screen.getByRole("button", { name: painting.title })).toBeInTheDocument();
+      expect(persian.hobbies.paintings[i].images).toEqual(painting.images);
+      expect(persian.hobbies.paintings[i].title).toMatch(/[آ-ی]/);
+    }
   });
 });

@@ -1,31 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { VscClose } from "react-icons/vsc";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { FiMaximize2, FiX } from "react-icons/fi";
 import type { hobbies } from "@/content/hobbies";
 import type { HobbiesData, Painting } from "@/features/hobbies/types";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
-/** Warm, uppercase section heading with a leading emoji. */
-function SectionHeading({ emoji, children }: { emoji: string; children: React.ReactNode }) {
-  return (
-    <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight md:text-2xl">
-      <motion.span
-        aria-hidden="true"
-        animate={{ rotate: [0, -8, 8, -8, 0] }}
-        transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 3 }}
-      >
-        {emoji}
-      </motion.span>
-      <span style={{ color: "var(--color-editor-text)" }}>{children}</span>
-    </h2>
-  );
-}
 
 export function HobbiesContent({
   data,
@@ -35,221 +14,142 @@ export function HobbiesContent({
   t: Record<keyof typeof hobbies, string>;
 }) {
   const [active, setActive] = useState<Painting | null>(null);
-
+  const [view, setView] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const collections = [
+    { title: t.foodsTitle, items: data.foods.map((item) => ({ ...item, title: item.name })) },
+    {
+      title: t.travelTitle,
+      items: data.travel.map((item) => ({ ...item, title: item.destination })),
+    },
+  ];
   return (
-    <div className="mt-8 flex flex-col gap-14">
-      {/* Intro */}
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-2xl text-base leading-relaxed md:text-lg"
-        style={{ color: "var(--color-editor-text)", opacity: 0.9 }}
-      >
+    <>
+      <p className="border-t border-[var(--color-border)] pt-5 text-sm leading-7 @2xl:text-base @2xl:leading-7">
         {data.intro}
-      </motion.p>
-
-      {/* Paintings */}
-      <section>
-        <SectionHeading emoji="🎨">{t.paintingsTitle}</SectionHeading>
-        <p className="mt-1 font-mono text-xs opacity-50">{t.paintingsHint}</p>
-
-        <motion.div
-          variants={{ show: { transition: { staggerChildren: 0.08 } } }}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4"
-        >
-          {data.paintings.map((p, i) => (
-            <motion.button
-              key={p.title}
+      </p>
+      <section className="mt-7">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-semibold">{t.paintingsTitle}</h2>
+          <p className="text-sidebar-fg text-xs">{t.paintingsHint}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 @2xl:grid-cols-4">
+          {data.paintings.map((p) => (
+            <button
               type="button"
-              variants={fadeUp}
-              onClick={() => setActive(p)}
-              whileHover={{ scale: 1.04, rotate: i % 2 === 0 ? 1.5 : -1.5 }}
-              whileTap={{ scale: 0.97 }}
-              className="group relative aspect-square overflow-hidden rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-              style={{ borderColor: "var(--color-border)" }}
+              key={p.images[0]}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setActive(p);
+                setView(0);
+                dialog.current?.showModal();
+              }}
+              className="group bg-sidebar overflow-hidden rounded-xl border border-[var(--color-border)] text-start hover:border-[var(--color-accent)]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- static artwork */}
-              <img
-                src={p.image}
-                alt={p.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              <span
-                className="absolute inset-x-0 bottom-0 translate-y-full p-2 text-start font-mono text-[11px] text-white transition-transform duration-300 group-hover:translate-y-0"
-                style={{ background: "linear-gradient(0deg, rgba(0,0,0,0.7), transparent)" }}
-              >
+              <span className="relative block aspect-square">
+                <Image
+                  src={p.images[0]}
+                  fill
+                  sizes="(max-width: 720px) 45vw, 256px"
+                  alt=""
+                  className="object-contain"
+                />
+              </span>
+              <span className="flex items-center justify-between gap-2 p-3 text-xs font-medium @xl:text-sm">
                 {p.title}
+                <FiMaximize2 className="text-sidebar-fg shrink-0" aria-hidden />
               </span>
-            </motion.button>
+            </button>
           ))}
-        </motion.div>
+        </div>
       </section>
-
-      {/* Foods */}
-      <section>
-        <SectionHeading emoji="🍕">{t.foodsTitle}</SectionHeading>
-        <motion.ul
-          variants={{ show: { transition: { staggerChildren: 0.08 } } }}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4"
-        >
-          {data.foods.map((food) => (
-            <motion.li
-              key={food.name}
-              variants={fadeUp}
-              whileHover={{ y: -6 }}
-              className="flex flex-col items-center gap-2 rounded-xl border p-5 text-center"
-              style={{
-                borderColor: "var(--color-border)",
-                background: "var(--color-sidebar-hover)",
-              }}
-            >
-              <motion.span
-                className="text-5xl"
-                aria-hidden="true"
-                whileHover={{ scale: 1.25, rotate: [0, -10, 10, 0] }}
-                transition={{ duration: 0.5 }}
-              >
-                {food.emoji}
-              </motion.span>
-              <span className="text-sm font-semibold" style={{ color: "var(--color-editor-text)" }}>
-                {food.name}
-              </span>
-              <span className="text-xs leading-relaxed opacity-60">{food.note}</span>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </section>
-
-      {/* Travel */}
-      <section>
-        <SectionHeading emoji="✈️">{t.travelTitle}</SectionHeading>
-        <motion.ul
-          variants={{ show: { transition: { staggerChildren: 0.08 } } }}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {data.travel.map((spot) => (
-            <motion.li
-              key={spot.destination}
-              variants={fadeUp}
-              whileHover={{ scale: 1.03 }}
-              className="relative overflow-hidden rounded-xl border p-5"
-              style={{
-                borderColor: "var(--color-border)",
-                background: "var(--color-sidebar-hover)",
-              }}
-            >
-              <span className="text-3xl" aria-hidden="true">
-                {spot.emoji}
-              </span>
-              <p
-                className="mt-2 text-sm font-semibold"
-                style={{ color: "var(--color-editor-text)" }}
-              >
-                {spot.destination}
-              </p>
-              <p className="mt-0.5 text-xs leading-relaxed opacity-60">{spot.note}</p>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </section>
-
-      {/* Passions */}
-      <section>
-        <SectionHeading emoji="💜">{t.passionsTitle}</SectionHeading>
-        <motion.ul
-          variants={{ show: { transition: { staggerChildren: 0.06 } } }}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3"
-        >
-          {data.passions.map((passion) => (
-            <motion.li
-              key={passion.title}
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              className="flex items-start gap-3 rounded-xl border p-4"
-              style={{
-                borderColor: "var(--color-border)",
-                background: "var(--color-sidebar-hover)",
-              }}
-            >
-              <motion.span
-                className="text-2xl leading-none"
-                aria-hidden="true"
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              >
-                {passion.emoji}
-              </motion.span>
-              <span className="min-w-0">
-                <span
-                  className="block text-sm font-semibold"
-                  style={{ color: "var(--color-editor-text)" }}
-                >
-                  {passion.title}
-                </span>
-                <span className="mt-0.5 block text-xs leading-relaxed opacity-60">
-                  {passion.description}
-                </span>
-              </span>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </section>
-
-      {/* Painting lightbox */}
-      <AnimatePresence>
-        {active && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] grid place-items-center bg-black/75 p-6"
-            onClick={() => setActive(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={active.title}
+      <div className="mt-8 grid gap-5 @xl:grid-cols-2">
+        {collections.map((group) => (
+          <section
+            key={group.title}
+            className="bg-sidebar rounded-2xl border border-[var(--color-border)] px-5 pt-5 pb-1"
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              className="relative w-full max-w-lg overflow-hidden rounded-2xl border"
-              style={{ borderColor: "var(--color-border)", background: "var(--color-sidebar-bg)" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- static artwork */}
-              <img src={active.image} alt={active.title} className="w-full" />
-              <div className="flex items-center justify-between p-4">
-                <span className="font-mono text-sm" style={{ color: "var(--color-editor-text)" }}>
-                  {active.title}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setActive(null)}
-                  aria-label={t.close}
-                  className="grid h-8 w-8 place-items-center rounded hover:bg-white/10"
-                >
-                  <VscClose className="h-5 w-5" aria-hidden="true" />
-                </button>
+            <h2 className="mb-2 text-lg font-semibold">{group.title}</h2>
+            <ul className="divide-y divide-[var(--color-border)]">
+              {group.items.map((item, i) => (
+                <li key={i} className="flex items-center gap-4 py-3">
+                  <span className="text-2xl" aria-hidden>
+                    {item.emoji}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-semibold">{item.title}</h3>
+                    <p className="text-sidebar-fg mt-1 text-xs leading-relaxed">{item.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <h2 className="mt-8 mb-4 text-xl font-semibold">{t.passionsTitle}</h2>
+      <ul className="grid gap-3 @sm:grid-cols-2 @3xl:grid-cols-3">
+        {data.passions.map((item, i) => (
+          <li key={i} className="bg-sidebar rounded-xl border border-[var(--color-border)] p-4">
+            <h3 className="flex items-center gap-3 text-sm font-semibold">
+              <span aria-hidden className="text-xl">
+                {item.emoji}
+              </span>
+              {item.title}
+            </h3>
+            <p className="text-sidebar-fg mt-2 text-sm leading-relaxed">{item.description}</p>
+          </li>
+        ))}
+      </ul>
+      <dialog
+        ref={dialog}
+        aria-labelledby="painting-title"
+        onClose={() => setActive(null)}
+        className="bg-sidebar text-editor-fg m-auto w-[90vw] max-w-3xl rounded-2xl p-4 backdrop:bg-black/80"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="mb-3 flex items-center justify-between">
+          <h2 id="painting-title">{active?.title}</h2>
+          <button
+            type="button"
+            className="rounded-lg p-2 hover:bg-[var(--color-sidebar-hover)]"
+            aria-label={t.close}
+            onClick={() => dialog.current?.close()}
+          >
+            <FiX aria-hidden />
+          </button>
+        </div>
+        {active && (
+          <>
+            <div className="relative h-[min(82vw,65dvh,46rem)]">
+              <Image
+                alt={active.title}
+                src={active.images[view]}
+                fill
+                unoptimized
+                className="object-contain"
+              />
+            </div>
+            {active.images.length > 1 && (
+              <div className="mt-3 flex justify-center gap-2">
+                {active.images.map((src, index) => (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-label={`${t.paintingView} ${index + 1}`}
+                    aria-pressed={view === index}
+                    onClick={() => setView(index)}
+                    className="relative size-14 overflow-hidden rounded-lg border-2 border-transparent aria-pressed:border-[var(--color-accent)]"
+                  >
+                    <Image src={src} alt="" fill sizes="56px" className="object-cover" />
+                  </button>
+                ))}
               </div>
-            </motion.div>
-          </motion.div>
+            )}
+          </>
         )}
-      </AnimatePresence>
-    </div>
+      </dialog>
+    </>
   );
 }

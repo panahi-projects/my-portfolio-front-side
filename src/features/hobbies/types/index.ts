@@ -2,7 +2,7 @@
 
 export interface Painting {
   title: string;
-  image: string;
+  images: [string, ...string[]];
 }
 
 export interface FoodLove {

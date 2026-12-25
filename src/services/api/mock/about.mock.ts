@@ -1,3 +1,4 @@
+import { resumeHref } from "@/content/resume";
 import type { AboutData } from "@/features/about/types";
 
 export const aboutMock: AboutData = {
@@ -43,5 +44,5 @@ export const aboutMock: AboutData = {
       period: "2014",
     },
   ],
-  cvUrl: "/assets/saeed-panahi-resume.pdf",
+  cvUrl: resumeHref,
 };

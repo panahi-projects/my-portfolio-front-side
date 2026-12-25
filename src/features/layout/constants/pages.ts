@@ -1,3 +1,4 @@
+import { resumeFilename, resumeHref } from "@/content/resume";
 import type { ComponentType, SVGAttributes } from "react";
 import {
   SiReact,
@@ -131,10 +132,10 @@ export interface DecorativeFile {
 
 export const DECORATIVE_FILES: readonly DecorativeFile[] = [
   {
-    filename: "saeed-panahi-resume.pdf",
+    filename: resumeFilename,
     Icon: VscFilePdf,
     iconColor: "#ec4144",
-    href: "/assets/saeed-panahi-resume.pdf",
+    href: resumeHref,
     download: true,
   },
 ];

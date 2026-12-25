@@ -32,6 +32,11 @@ describe("page views render with mock data", () => {
     expect(screen.getByRole("heading", { name: "About Me" })).toBeInTheDocument();
     expect(screen.getByText(aboutMock.availabilityStatus)).toBeInTheDocument();
     expect(screen.getByText(aboutMock.currentFocus[0].title)).toBeInTheDocument();
+    const cv = screen.getByRole("link", { name: "Download CV" });
+    expect(decodeURIComponent(cv.getAttribute("href")!)).toBe(
+      "/assets/Saeed Panahi-CV-Software Engineer-version 6.4.2.pdf"
+    );
+    expect(cv).toHaveAttribute("download");
   });
 
   it("Skills", async () => {

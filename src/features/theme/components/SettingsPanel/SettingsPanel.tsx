@@ -16,12 +16,11 @@ import {
 import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 import type { IconType } from "react-icons";
+import { resumeHref } from "@/content/resume";
 import { common } from "@/content/common";
 import { useTheme } from "@/features/theme/hooks/useTheme";
 import { useSettings } from "@/features/theme/hooks/useSettings";
 import { useCopilotPane } from "@/features/layout/components/CopilotPane";
-
-const RESUME_HREF = "/assets/saeed-panahi-resume.pdf";
 
 interface QuickAction {
   id: "commandPalette" | "toggleTerminal" | "copilotChat" | "downloadResume" | "toggleFullscreen";
@@ -263,7 +262,7 @@ export function SettingsPanel() {
                 id === "downloadResume" ? (
                   <li key={id}>
                     <a
-                      href={RESUME_HREF}
+                      href={resumeHref}
                       download
                       onClick={close}
                       className="flex w-full items-center gap-3 rounded px-2 py-2 text-xs transition-colors hover:bg-white/5"

@@ -69,25 +69,25 @@
   object-fit: contain;
 }
 /* Isolate the symbol on lockups that already include the adjacent name. */
-.logo img[src$="/balinex.svg"],
-.logo img[src$="/zain.svg"],
-.logo img[src$="/huawei_logo.png"],
-.logo img[src$="/cafe-arz.avif"] {
+.logo img[src$="/balinex.webp"],
+.logo img[src$="/zain.webp"],
+.logo img[src$="/huawei_logo.webp"],
+.logo img[src$="/cafe-arz.webp"] {
   object-fit: cover;
   object-position: left;
   width: 2.375rem;
 }
-.logo img[src$="/huawei_logo.png"] {
+.logo img[src$="/huawei_logo.webp"] {
   width: 3rem;
 }
-.logo img[src$="/balinex.svg"] {
+.logo img[src$="/balinex.webp"] {
   width: 2.25rem;
 }
-.logo img[src$="/cafe-arz.avif"] {
+.logo img[src$="/cafe-arz.webp"] {
   width: 1.875rem;
   object-position: right;
 }
-.logo img[src$="/bityek.svg"] {
+.logo img[src$="/bityek.webp"] {
   height: 2.875rem;
   width: 3.25rem;
 }

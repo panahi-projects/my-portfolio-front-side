@@ -57,7 +57,7 @@ export function SkillLogo({ skill }: { skill: Skill }) {
       width={36}
       height={36}
       unoptimized
-      src={`/assets/logos/${icon}.svg`}
+      src={`/assets/logos/${icon}.webp`}
       className={`size-full object-contain ${icon === "express" || icon === "nextjs" ? "invert" : ""}`}
     />
   );

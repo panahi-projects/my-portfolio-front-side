@@ -1,4 +1,5 @@
 import type { ContactData } from "@/features/contact/types";
+import { devArticles } from "@/content/articles";
 
 export const contactMock: ContactData = {
   email: "panahi.projects@gmail.com",
@@ -31,5 +32,6 @@ export const contactMock: ContactData = {
     },
     { label: "Medium", href: "#", icon: "medium", handle: "@saeed-panahi" },
     { label: "LeetCode", href: "#", icon: "leetcode", handle: "panahi-projects" },
+    { ...devArticles, handle: "@saeedpanahi" },
   ],
 };

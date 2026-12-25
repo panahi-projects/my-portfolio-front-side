@@ -13,11 +13,12 @@ import {
   VscSparkle,
   VscTerminal,
 } from "react-icons/vsc";
-import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa6";
+import { FaDev, FaGithub, FaLinkedin, FaMedium } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 import type { IconType } from "react-icons";
 import { resumeHref } from "@/content/resume";
 import { common } from "@/content/common";
+import { devArticles } from "@/content/articles";
 import { useTheme } from "@/features/theme/hooks/useTheme";
 import { useSettings } from "@/features/theme/hooks/useSettings";
 import { useCopilotPane } from "@/features/layout/components/CopilotPane";
@@ -64,6 +65,7 @@ const SOCIAL_LINKS: readonly SocialLink[] = [
     Icon: FaLinkedin,
     color: "#0a66c2",
   },
+  { label: "DEV", href: devArticles.href, Icon: FaDev, color: "#e6e6e6" },
   { label: "Medium", href: "#", Icon: FaMedium, color: "#e6e6e6" },
   { label: "LeetCode", href: "#", Icon: SiLeetcode, color: "#ffa116" },
 ];

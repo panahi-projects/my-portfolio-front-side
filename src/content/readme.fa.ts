@@ -1,3 +1,5 @@
+import { devArticles } from "./articles";
+
 export const readmeFa = {
   title: "README.md",
   banner: "سوابق کاری، ابزارها و راه‌های ارتباط با من",
@@ -59,6 +61,7 @@ export const readmeFa = {
 - [ایمیل](mailto:panahi.projects@gmail.com)
 - [لینکدین](https://www.linkedin.com/in/saeed-panahi-developer92/)
 - [گیت‌هاب](https://github.com/panahi-projects)
+- [مقاله‌های من در DEV](${devArticles.href})
 - [وب‌سایت](https://panahi-projects.ir)
 
 ---

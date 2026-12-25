@@ -143,7 +143,11 @@ const categories = [
   "مدیریت وضعیت و تست",
   "ابزارها و بک‌اند",
 ];
-const labels: Record<string, string> = { Email: "ایمیل", Website: "وب‌سایت" };
+const labels: Record<string, string> = {
+  Email: "ایمیل",
+  Website: "وب‌سایت",
+  "Articles on DEV": "مقاله‌های من در DEV",
+};
 function translateLink<T extends { label: string }>(link: T) {
   return { ...link, label: labels[link.label] ?? link.label };
 }

@@ -1,3 +1,5 @@
+import { devArticles } from "./articles";
+
 export const readme = {
   title: "README.md",
   banner: "My work, tools and ways to get in touch.",
@@ -62,6 +64,7 @@ My [GitHub profile](https://github.com/panahi-projects) includes open-source wor
 - **Email:** [panahi.projects@gmail.com](mailto:panahi.projects@gmail.com)
 - **LinkedIn:** [in/saeed-panahi-developer92](https://www.linkedin.com/in/saeed-panahi-developer92/)
 - **GitHub:** [@panahi-projects](https://github.com/panahi-projects)
+- **Dev.to** [${devArticles.label}](${devArticles.href})
 - **Website:** [panahi-projects.ir](https://panahi-projects.ir)
 
 ---

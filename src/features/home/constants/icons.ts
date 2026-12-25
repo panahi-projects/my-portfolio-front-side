@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaGithub, FaLinkedin, FaMedium, FaInstagram, FaYoutube } from "react-icons/fa6";
+import { FaDev, FaGithub, FaLinkedin, FaMedium, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 import { VscFolder, VscAccount, VscMail, VscGraphLine } from "react-icons/vsc";
 
@@ -10,6 +10,7 @@ import { VscFolder, VscAccount, VscMail, VscGraphLine } from "react-icons/vsc";
 const ICON_MAP: Record<string, IconType> = {
   // social
   github: FaGithub,
+  dev: FaDev,
   linkedin: FaLinkedin,
   medium: FaMedium,
   instagram: FaInstagram,

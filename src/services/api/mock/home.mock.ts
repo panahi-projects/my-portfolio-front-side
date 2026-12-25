@@ -1,5 +1,6 @@
 import type { HomeData } from "@/features/home/types";
 import { home } from "@/content/home";
+import { devArticles } from "@/content/articles";
 
 export const homeMock: HomeData = {
   banner: home.banner,
@@ -40,6 +41,7 @@ export const homeMock: HomeData = {
     { label: "Medium", href: "#", icon: "medium" },
     { label: "LeetCode", href: "#", icon: "leetcode" },
     { label: "Email", href: "mailto:panahi.projects@gmail.com", icon: "email" },
+    devArticles,
   ],
   stats: [
     { value: "8+", label: "Years in software" },

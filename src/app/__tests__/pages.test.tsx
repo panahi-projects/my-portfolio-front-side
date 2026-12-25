@@ -29,6 +29,10 @@ describe("page views render with mock data", () => {
     expect(screen.getByText("Panahi")).toBeInTheDocument();
     expect(screen.getByText("Forward Development Engineering")).toBeInTheDocument();
     expect(screen.getByText("8+")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Articles on DEV" })).toHaveAttribute(
+      "href",
+      "https://dev.to/saeedpanahi"
+    );
   });
 
   it("About", async () => {
@@ -77,6 +81,10 @@ describe("page views render with mock data", () => {
     renderWithProviders(await ContactView({ data: contactMock }));
     expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
     expect(screen.getByText("GitHub")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Articles on DEV/ })).toHaveAttribute(
+      "href",
+      "https://dev.to/saeedpanahi"
+    );
     // ContactForm (client island) renders its submit button
     expect(screen.getByRole("button", { name: /send message/i })).toBeInTheDocument();
   });

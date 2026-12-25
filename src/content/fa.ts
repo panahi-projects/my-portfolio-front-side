@@ -16,6 +16,9 @@ export const fa = {
     currentFocus: "این روزها روی چه کار می‌کنم؟",
     education: "تحصیلات",
     downloadCv: "دانلود رزومه",
+    portrait: "تصویر سعید پناهی",
+    pausePortrait: "توقف پویانمایی تصویر",
+    playPortrait: "پخش پویانمایی تصویر",
   } satisfies Translation<typeof about>,
   skills: {
     title: "مهارت‌ها",

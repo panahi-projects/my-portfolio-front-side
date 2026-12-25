@@ -26,10 +26,10 @@ export const SITE = {
   titleTemplate: "%s · Saeed Panahi",
   /** Site-wide fallback description. */
   description:
-    "Saeed Panahi — Full-stack developer with 7+ years building web apps and APIs with React, Next.js, TypeScript, Python, FastAPI and Nest.js.",
+    "Saeed Panahi — Full-stack developer with 8+ years building web apps and APIs with React, Next.js, TypeScript, Python, FastAPI and Nest.js.",
   /** Farsi site-wide fallback description (Persian SEO signal). */
   descriptionFa:
-    "سعید پناهی — توسعه‌دهندهٔ فول‌استک و مهندس ارشد نرم‌افزار با بیش از ۷ سال تجربه در ساخت برنامه‌های وب و API با ری‌اکت، نکست، پایتون، FastAPI و Nest.js.",
+    "سعید پناهی — توسعه‌دهندهٔ فول‌استک و مهندس ارشد نرم‌افزار با بیش از ۸ سال تجربه در ساخت برنامه‌های وب و API با ری‌اکت، نکست، پایتون، FastAPI و Nest.js.",
   /** English + Farsi keywords — helps discoverability for Persian-language searches. */
   keywords: [
     "Saeed Panahi",
@@ -166,9 +166,9 @@ export const pageSeo = {
   experience: {
     title: "Experience",
     description:
-      "7+ years of Saeed Panahi's software engineering experience — the roles, teams and companies he's built for.",
+      "8+ years of Saeed Panahi's software engineering experience — the roles, teams and companies he's built for.",
     descriptionFa:
-      "بیش از ۷ سال تجربهٔ مهندسی نرم‌افزار سعید پناهی — نقش‌ها، تیم‌ها و شرکت‌هایی که برایشان کار کرده است.",
+      "بیش از ۸ سال تجربهٔ مهندسی نرم‌افزار سعید پناهی — نقش‌ها، تیم‌ها و شرکت‌هایی که برایشان کار کرده است.",
     path: "/experience",
   },
   contact: {

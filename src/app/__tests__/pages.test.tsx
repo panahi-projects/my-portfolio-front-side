@@ -21,10 +21,14 @@ import { hobbiesMock } from "@/services/api/mock/hobbies.mock";
 describe("page views render with mock data", () => {
   it("Home hero", async () => {
     renderWithProviders(await HomeHero({ data: homeMock }));
+    expect(screen.getByAltText("Portrait of Saeed Panahi")).toHaveAttribute(
+      "src",
+      "/assets/images/myself.webp"
+    );
     expect(screen.getByText("Saeed")).toBeInTheDocument();
     expect(screen.getByText("Panahi")).toBeInTheDocument();
     expect(screen.getByText("Forward Development Engineering")).toBeInTheDocument();
-    expect(screen.getByText("7+")).toBeInTheDocument();
+    expect(screen.getByText("8+")).toBeInTheDocument();
   });
 
   it("About", async () => {

@@ -1,5 +1,5 @@
 export const home = {
-  banner: "// hello world !! Welcome to my portfolio",
+  banner: "// Hello, I’m",
   headline: "Hello world, welcome to my portfolio",
   ctaProjects: "Projects",
   ctaAbout: "About Me",

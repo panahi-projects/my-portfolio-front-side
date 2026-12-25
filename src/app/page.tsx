@@ -9,5 +9,5 @@ export const metadata: Metadata = pageMetadata(pageSeo.home);
 export default async function HomePage() {
   const locale = await getLocale();
   const data = await getHomeData(locale);
-  return <HomeHero data={data} />;
+  return <HomeHero data={data} locale={locale} />;
 }

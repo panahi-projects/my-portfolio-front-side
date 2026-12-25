@@ -14,9 +14,9 @@ export const homeMock: HomeData = {
     "Connecting React to Python and Node.js",
   ],
   intro:
-    "I'm a Senior Software Engineer with 7+ years of experience building web applications. " +
+    "I'm a Senior Software Engineer with 8+ years of experience building web applications. " +
     "As a full-stack developer, I work across React interfaces, Python and Node.js APIs, " +
-    "and databases. At Balinex, I build the crypto wallet experience.",
+    "and databases. At Balinex, I build the customer dashboard and admin panel.",
   roleChips: [
     { label: "Senior Software Engineer", dotColor: "#c084fc" },
     { label: "Forward Development Engineering", dotColor: "#4ade80" },
@@ -42,9 +42,9 @@ export const homeMock: HomeData = {
     { label: "Email", href: "mailto:panahi.projects@gmail.com", icon: "email" },
   ],
   stats: [
-    { value: "7+", label: "Years" },
-    { value: "20+", label: "Projects" },
-    { value: "800%", label: "Sales Lifted" },
-    { value: "∞", label: "Curiosity" },
+    { value: "8+", label: "Years in software" },
+    { value: "50%", label: "Less time building forms" },
+    { value: "800%", label: "MPC sales growth" },
+    { value: "80%+", label: "Test coverage" },
   ],
 };

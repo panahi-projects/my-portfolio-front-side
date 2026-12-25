@@ -1,187 +1,130 @@
-import { Fragment, type ReactNode } from "react";
+import { MatrixPortrait } from "@/shared/components/MatrixPortrait/MatrixPortrait";
 import Link from "next/link";
+import { FiArrowUpRight, FiCode, FiDownload } from "react-icons/fi";
+import { SiReact, SiPython } from "react-icons/si";
+import { resumeHref } from "@/content/resume";
+import type { Locale } from "@/content/locale";
+import { about } from "@/content/about";
+import { fa } from "@/content/fa";
 import type { HomeData } from "@/features/home/types";
 import { getIcon } from "@/features/home/constants/icons";
 import { TypingTagline } from "@/features/home/components/TypingTagline";
+import styles from "./HomeHero.module.css";
 
-/** Keywords highlighted (accent color) inside the intro paragraph. */
-const INTRO_KEYWORDS = [
-  "Senior Software Engineer",
-  "full-stack developer",
-  "مهندس ارشد نرم‌افزار",
-  "توسعه‌دهندهٔ فول‌استک",
-  "بالینکس",
-  "7+ years",
-  "clean code",
-  "UX",
-  "Balinex",
-];
-
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/** Splits `text` and wraps any keyword occurrences in an accent span. */
-function highlight(text: string, keywords: string[]): ReactNode {
-  if (keywords.length === 0) return text;
-  const pattern = new RegExp(`(${keywords.map(escapeRegExp).join("|")})`, "gi");
-  return text.split(pattern).map((part, i) =>
-    keywords.some((k) => k.toLowerCase() === part.toLowerCase()) ? (
-      <span key={i} style={{ color: "var(--color-accent)" }} className="font-medium">
-        {part}
-      </span>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    )
-  );
-}
-
-export async function HomeHero({ data }: { data: HomeData }) {
+export async function HomeHero({ data, locale = "en" }: { data: HomeData; locale?: Locale }) {
+  const labels = locale === "fa" ? fa.about : about;
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">
-      {/* Green code-comment banner */}
-      <p className="font-mono text-sm text-green-400 md:text-base">{data.banner}</p>
-
-      {/* Name */}
-      <h1 className="mt-4 text-5xl leading-[1.05] font-bold tracking-tight md:text-7xl">
-        <span style={{ color: "var(--color-editor-text)" }}>{data.name}</span>
-        <br />
-        <span
-          className="bg-clip-text text-transparent"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, var(--color-accent), var(--color-accent-hover), #ec4899)",
-          }}
-        >
-          {data.lastName}
-        </span>
-      </h1>
-
-      {/* Role chips */}
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {data.roleChips.map((chip) => (
-          <li
-            key={chip.label}
-            className="flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs"
-            style={{
-              borderColor: "var(--color-border)",
-              background: "var(--color-sidebar-hover)",
-              color: "var(--color-editor-text)",
-            }}
-          >
-            {chip.isCompany ? (
-              <span style={{ color: "var(--color-accent)" }}>@</span>
-            ) : (
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ background: chip.dotColor ?? "var(--color-accent)" }}
-                aria-hidden="true"
-              />
-            )}
-            <span>{chip.label}</span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Typing tagline */}
-      <div className="mt-6">
-        <TypingTagline phrases={data.tagline} />
-      </div>
-
-      {/* Intro paragraph */}
-      <p
-        className="mt-6 max-w-2xl text-sm leading-relaxed md:text-base"
-        style={{ color: "var(--color-editor-text)", opacity: 0.85 }}
-      >
-        {highlight(data.intro, INTRO_KEYWORDS)}
-      </p>
-
-      {/* CTA buttons */}
-      <div className="mt-8 flex flex-wrap gap-3">
-        {data.ctaButtons.map((cta) => {
-          const Icon = getIcon(cta.icon);
-          const filled = cta.variant === "filled";
-          const content = (
-            <>
-              {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}
-              <span>{cta.label}</span>
-            </>
-          );
-          const className =
-            "flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors";
-          const style = filled
-            ? {
-                background: "var(--color-accent)",
-                borderColor: "var(--color-accent)",
-                color: "var(--color-editor-bg)",
-              }
-            : {
-                background: "transparent",
-                borderColor: "var(--color-border)",
-                color: "var(--color-editor-text)",
-              };
-
-          return cta.href.startsWith("/") ? (
-            <Link key={cta.label} href={cta.href} className={className} style={style}>
-              {content}
-            </Link>
-          ) : (
-            <a key={cta.label} href={cta.href} className={className} style={style}>
-              {content}
-            </a>
-          );
-        })}
-      </div>
-
-      {/* Stats */}
-      <ul
-        className="mt-12 grid grid-cols-2 overflow-hidden rounded-lg border md:grid-cols-4"
-        style={{ borderColor: "var(--color-border)", background: "var(--color-sidebar-hover)" }}
-      >
-        {data.stats.map((stat, i) => (
-          <li
-            key={stat.label}
-            className="flex flex-col items-center gap-1 px-4 py-8 text-center"
-            style={{
-              borderInlineStart: i % 4 === 0 ? undefined : "1px solid var(--color-border)",
-              borderTop: i >= 2 ? "1px solid var(--color-border)" : undefined,
-            }}
-          >
-            <span
-              dir="ltr"
-              className="text-3xl font-bold md:text-4xl"
-              style={{ color: "var(--color-editor-text)" }}
-            >
-              {stat.value}
-            </span>
-            <span className="text-[10px] tracking-widest uppercase opacity-50">{stat.label}</span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Social links */}
-      <ul className="mt-8 flex flex-wrap gap-2">
-        {data.socialLinks.map((link) => {
-          const Icon = getIcon(link.icon);
-          return (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs transition-colors hover:opacity-100"
-                style={{
-                  borderColor: "var(--color-border)",
-                  background: "var(--color-sidebar-hover)",
-                  color: "var(--color-editor-text)",
-                  opacity: 0.85,
-                }}
+    <div className="@container mx-auto w-full max-w-6xl px-5 py-8 md:px-10">
+      <section className="grid items-center gap-x-6 gap-y-5 @3xl:grid-cols-[1fr_32%] @3xl:py-5">
+        <div className="min-w-0">
+          <p className="text-sm text-emerald-300">{data.banner}</p>
+          <h1 className="mt-3 text-[clamp(2.25rem,9cqi,4.75rem)] leading-tight font-bold tracking-tight">
+            <span>{data.name}</span>{" "}
+            <span className="text-[var(--color-accent)]">{data.lastName}</span>
+          </h1>
+          <div className="text-sidebar-fg mt-2 min-h-10 @xl:min-h-7">
+            <TypingTagline phrases={data.tagline} />
+          </div>
+        </div>
+        <div className={styles.portrait} dir="ltr">
+          <MatrixPortrait labels={labels} className="w-full rounded-full" preload />
+          <span aria-hidden>
+            <SiReact />
+          </span>
+          <span aria-hidden>
+            <FiCode />
+          </span>
+          <span aria-hidden>
+            <SiPython />
+          </span>
+        </div>
+        <div className="min-w-0">
+          <ul className="flex flex-wrap gap-2">
+            {data.roleChips.map((chip, i) => (
+              <li
+                key={i}
+                className="bg-sidebar flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-2.5 py-1.5 text-xs wrap-anywhere"
               >
-                {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}
-                <span>{link.label}</span>
+                {chip.isCompany ? (
+                  <span className="text-[var(--color-accent)]">@</span>
+                ) : (
+                  <span
+                    aria-hidden
+                    className="size-1.5 shrink-0 rounded-full"
+                    style={{ background: chip.dotColor }}
+                  />
+                )}
+                <bdi>{chip.label}</bdi>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 max-w-2xl text-sm leading-7 @2xl:text-base @2xl:leading-7">
+            {data.intro}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {data.ctaButtons.map((button, i) => {
+              const Icon = getIcon(button.icon);
+              const className =
+                button.variant === "filled"
+                  ? "bg-[var(--color-accent)] text-[var(--color-editor-bg)] hover:brightness-110"
+                  : "bg-sidebar border border-[var(--color-border)] hover:border-[var(--color-accent)]";
+              return (
+                <Link
+                  key={i}
+                  href={button.href}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors @xl:gap-2 @xl:px-4 @xl:text-sm ${className}`}
+                >
+                  {Icon && <Icon aria-hidden />}
+                  {button.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <dl className="bg-sidebar mt-6 grid grid-cols-2 gap-y-6 rounded-2xl border border-[var(--color-border)] py-5 @2xl:grid-cols-4">
+        {data.stats.map((stat, i) => (
+          <div
+            key={i}
+            className="flex flex-col-reverse justify-end gap-1 border-[var(--color-border)] px-4 even:border-s @2xl:not-first:border-s @3xl:px-6"
+          >
+            <dt className="text-sidebar-fg text-xs leading-relaxed">{stat.label}</dt>
+            <dd dir="ltr" className="text-2xl font-bold text-[var(--color-accent)] rtl:text-right">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {data.socialLinks
+          .filter((link) => link.href !== "#")
+          .map((link) => {
+            const Icon = getIcon(link.icon);
+            return (
+              <a
+                key={link.icon}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                title={link.label}
+                className="text-sidebar-fg inline-flex items-center gap-1.5 rounded-lg p-2 text-sm hover:bg-[var(--color-sidebar-hover)] hover:text-[var(--color-accent)]"
+              >
+                {Icon && <Icon aria-hidden className="size-5" />}
+                <span className="hidden @2xl:inline">{link.label}</span>
+                <FiArrowUpRight aria-hidden className="hidden @2xl:inline" />
               </a>
-            </li>
-          );
-        })}
-      </ul>
+            );
+          })}
+        <a
+          href={resumeHref}
+          download
+          className="ms-auto inline-flex items-center gap-2 py-2 text-sm text-[var(--color-accent)] hover:underline"
+        >
+          <FiDownload aria-hidden />
+          {labels.downloadCv}
+        </a>
+      </div>
     </div>
   );
 }

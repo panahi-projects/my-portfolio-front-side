@@ -5,4 +5,7 @@ export const about = {
   currentFocus: "Current Focus",
   education: "Education",
   downloadCv: "Download CV",
+  portrait: "Portrait of Saeed Panahi",
+  pausePortrait: "Pause portrait animation",
+  playPortrait: "Play portrait animation",
 } as const;

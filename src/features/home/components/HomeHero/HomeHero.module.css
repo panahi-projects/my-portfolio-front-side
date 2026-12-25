@@ -1,0 +1,78 @@
+.portrait {
+  width: 90%;
+  position: relative;
+  aspect-ratio: 1;
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  justify-self: center;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 30%, var(--color-accent), var(--color-sidebar-bg) 85%);
+  box-shadow: 0 0 5rem color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -7%;
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: 50%;
+}
+.portrait::after {
+  inset: -19%;
+  background: radial-gradient(var(--color-accent) 1px, transparent 1px) center / 14px 14px;
+  mask-image: radial-gradient(transparent 52%, #0006 54%, transparent 72%);
+  border: none;
+}
+.portrait span {
+  pointer-events: none;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 20%;
+  aspect-ratio: 1;
+  font-size: clamp(1rem, 2.8cqi, 2rem);
+  border-radius: 30%;
+  background: var(--color-sidebar-bg);
+  color: var(--color-statusbar-text);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 18px #0004;
+  left: -6%;
+  top: 13%;
+  transform: rotate(-12deg);
+}
+.portrait span:nth-of-type(2) {
+  left: 84%;
+  top: 5%;
+  color: var(--color-accent);
+  transform: rotate(10deg);
+}
+.portrait span:last-child {
+  top: 79%;
+  left: 72%;
+  color: #ffda66;
+  transform: rotate(8deg);
+}
+@container (width < 48rem) {
+  .portrait {
+    grid-column: 1;
+    grid-row: 1;
+    width: clamp(9rem, 39cqi, 11rem);
+  }
+  .portrait span {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait span {
+    transition: translate 0.3s ease;
+  }
+  .portrait:hover span {
+    translate: 0 -6px;
+  }
+  .portrait:hover span:last-child {
+    translate: 0 5px;
+  }
+}

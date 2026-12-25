@@ -69,7 +69,7 @@ export const fa = {
       email: "ایمیل شما",
       subject: "موضوع",
       message: "پیام",
-      stringPlaceholder: "متن",
+      emailPlaceholder: "name@example.com",
       messagePlaceholder: "پیام خود را بنویسید",
       submit: "ارسال پیام",
       sending: "در حال ارسال…",
@@ -79,7 +79,7 @@ export const fa = {
       draft: "برای ارسال، پیش‌نویس را در برنامهٔ ایمیل خود تأیید کنید.",
       error: "ارسال پیام ممکن نشد. لطفاً مستقیم ایمیل بزنید.",
     },
-    footer: "// ارسال مستقیم به ایمیل من ✉️",
-    mailto: "// ارسال از طریق برنامهٔ ایمیل شما",
+    footer: "پیام مستقیماً به ایمیل من ارسال می‌شود.",
+    mailto: "پیش‌نویس پیام در برنامهٔ ایمیل شما باز می‌شود.",
   } satisfies Translation<typeof contact>,
 };

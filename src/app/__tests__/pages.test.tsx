@@ -78,7 +78,7 @@ describe("page views render with mock data", () => {
     expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
     expect(screen.getByText("GitHub")).toBeInTheDocument();
     // ContactForm (client island) renders its submit button
-    expect(screen.getByRole("button", { name: /send_message/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /send message/i })).toBeInTheDocument();
   });
 
   it("Projects", async () => {

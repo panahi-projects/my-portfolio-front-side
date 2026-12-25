@@ -95,125 +95,109 @@ export function ContactForm({
     }
   });
 
-  const inputStyle = {
-    background: "var(--color-copilot-input-bg)",
-    borderColor: "var(--color-border)",
-    color: "var(--color-editor-text)",
-  } as const;
-
-  const renderLabel = (field: "name" | "email" | "subject" | "message", required: boolean) => (
-    <label className="mb-1.5 block font-mono text-xs opacity-70">
-      {`// ${t.form[field]} `}
-      {required && <span style={{ color: "#ef4444" }}>*</span>}
-    </label>
-  );
-
-  const errorText = (msg?: string) =>
-    msg ? (
-      <p className="mt-1 text-[11px]" style={{ color: "#ef4444" }}>
-        {msg}
-      </p>
-    ) : null;
-
+  const fieldClass =
+    "bg-editor w-full rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-sm outline-none placeholder:text-sidebar-fg focus:border-[var(--color-accent)] aria-invalid:border-red-400";
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <div>
-        {renderLabel("name", true)}
-        <input
-          type="text"
-          placeholder={t.form.stringPlaceholder}
-          className="w-full rounded-md border px-3 py-2 text-sm outline-none placeholder:opacity-40 focus:border-[var(--color-accent)]"
-          style={inputStyle}
-          aria-invalid={!!errors.name}
-          {...register("name")}
-        />
-        {errorText(errors.name?.message)}
-      </div>
-
-      <div>
-        {renderLabel("email", true)}
-        <input
-          type="email"
-          dir="ltr"
-          placeholder={t.form.stringPlaceholder}
-          className="w-full rounded-md border px-3 py-2 text-sm outline-none placeholder:opacity-40 focus:border-[var(--color-accent)]"
-          style={inputStyle}
-          aria-invalid={!!errors.email}
-          {...register("email")}
-        />
-        {errorText(errors.email?.message)}
-      </div>
-
-      <div>
-        {renderLabel("subject", false)}
-        <input
-          type="text"
-          placeholder={t.form.stringPlaceholder}
-          className="w-full rounded-md border px-3 py-2 text-sm outline-none placeholder:opacity-40 focus:border-[var(--color-accent)]"
-          style={inputStyle}
-          {...register("subject")}
-        />
-      </div>
-
-      <div>
-        {renderLabel("message", true)}
-        <textarea
-          rows={4}
-          placeholder={t.form.messagePlaceholder}
-          className="w-full resize-y rounded-md border px-3 py-2 text-sm outline-none placeholder:opacity-40 focus:border-[var(--color-accent)]"
-          style={inputStyle}
-          aria-invalid={!!errors.message}
-          {...register("message")}
-        />
-        {errorText(errors.message?.message)}
-      </div>
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="flex items-center justify-center gap-2 rounded-md px-4 py-2.5 font-mono text-sm font-medium transition-opacity disabled:opacity-60"
-        style={{ background: "var(--color-accent)", color: "var(--color-editor-bg)" }}
-      >
-        <span className="rtl:-scale-x-100" aria-hidden="true">
-          →
-        </span>
-        <span>{isSubmitting ? t.form.sending : t.form.submit}</span>
-      </button>
-
-      <AnimatePresence>
-        {status === "success" && (
-          <motion.p
-            key="ok"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs"
-            style={{ borderColor: "#22c55e", background: "rgba(34,197,94,0.1)", color: "#22c55e" }}
-            role="status"
+    <form onSubmit={onSubmit} noValidate className="grid gap-4 @2xl:grid-cols-2">
+      {(["name", "email", "subject", "message"] as const).map((field) => {
+        const error = errors[field]?.message;
+        const props = {
+          ...register(field),
+          id: "contact-" + field,
+          "aria-invalid": Boolean(error),
+          "aria-describedby": error ? "error-" + field : undefined,
+          required: field !== "subject",
+          className: fieldClass,
+        };
+        return (
+          <div
+            key={field}
+            className={field === "subject" || field === "message" ? "@2xl:col-span-2" : ""}
           >
-            <VscCheck className="h-4 w-4" aria-hidden="true" />
-            {isEmailJsConfigured() ? t.form.success : t.form.draft}
-          </motion.p>
-        )}
-        {status === "error" && (
-          <motion.p
-            key="err"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs"
-            style={{ borderColor: "#ef4444", background: "rgba(239,68,68,0.1)", color: "#ef4444" }}
-            role="alert"
-          >
-            <VscError className="h-4 w-4" aria-hidden="true" />
-            {t.form.error}
-          </motion.p>
-        )}
-      </AnimatePresence>
+            <label htmlFor={props.id} className="mb-2 block text-sm">
+              {t.form[field]}
+              {props.required && (
+                <span aria-hidden className="text-[var(--color-accent)]">
+                  {" "}
+                  *
+                </span>
+              )}
+            </label>
+            {field === "message" ? (
+              <textarea {...props} rows={5} placeholder={t.form.messagePlaceholder} />
+            ) : (
+              <input
+                {...props}
+                type={field === "email" ? "email" : "text"}
+                dir={field === "email" ? "ltr" : "auto"}
+                autoComplete={field === "subject" ? "off" : field}
+                placeholder={field === "email" ? t.form.emailPlaceholder : undefined}
+              />
+            )}
+            {error && (
+              <p id={"error-" + field} className="mt-1 text-xs text-red-300">
+                {error}
+              </p>
+            )}
+          </div>
+        );
+      })}
+      <div className="grid gap-3 @2xl:col-span-2">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-mono text-sm font-medium transition-opacity disabled:opacity-60"
+          style={{ background: "var(--color-accent)", color: "var(--color-editor-bg)" }}
+        >
+          <span className="rtl:-scale-x-100" aria-hidden="true">
+            →
+          </span>
+          <span>{isSubmitting ? t.form.sending : t.form.submit}</span>
+        </button>
 
-      <p className="font-mono text-[11px] opacity-40">
-        {isEmailJsConfigured() ? t.footer : t.mailto}
-      </p>
+        <AnimatePresence>
+          {status === "success" && (
+            <motion.p
+              key="ok"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs"
+              style={{
+                borderColor: "#22c55e",
+                background: "rgba(34,197,94,0.1)",
+                color: "#22c55e",
+              }}
+              role="status"
+            >
+              <VscCheck className="h-4 w-4" aria-hidden="true" />
+              {isEmailJsConfigured() ? t.form.success : t.form.draft}
+            </motion.p>
+          )}
+          {status === "error" && (
+            <motion.p
+              key="err"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs"
+              style={{
+                borderColor: "#ef4444",
+                background: "rgba(239,68,68,0.1)",
+                color: "#ef4444",
+              }}
+              role="alert"
+            >
+              <VscError className="h-4 w-4" aria-hidden="true" />
+              {t.form.error}
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        <p className="text-sidebar-fg text-center text-xs">
+          {isEmailJsConfigured() ? t.footer : t.mailto}
+        </p>
+      </div>
     </form>
   );
 }

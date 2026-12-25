@@ -1,110 +1,61 @@
+import { FiArrowUpRight, FiMail, FiSend, FiMapPin } from "react-icons/fi";
 import type { Locale } from "@/content/locale";
 import { fa } from "@/content/fa";
-import { VscChevronRight } from "react-icons/vsc";
 import { contact } from "@/content/contact";
 import type { ContactData } from "@/features/contact/types";
 import { getIcon } from "@/features/home/constants/icons";
 import { ContactForm } from "@/features/contact/components/ContactForm";
-
-/** Brand-ish accent per social slug (used for the card icon + label). */
-const BRAND_COLOR: Record<string, string> = {
-  email: "#4ec9b0",
-  linkedin: "#0a66c2",
-  github: "#e6e6e6",
-  medium: "#e6e6e6",
-  tableau: "#e8762c",
-  leetcode: "#ffa116",
-};
-
-/** Teal section heading (VS Code "type" color). */
-function SectionHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2
-      className="font-mono text-sm font-semibold tracking-widest uppercase"
-      style={{ color: "#4ec9b0" }}
-    >
-      {children}
-    </h2>
-  );
-}
+import { PageHeader } from "@/shared/components/PageHeader";
 
 export async function ContactView({ data, locale = "en" }: { data: ContactData; locale?: Locale }) {
   const t = locale === "fa" ? fa.contact : contact;
-
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">
-      {/* CSS code-comment banner */}
-      <p className="font-mono text-sm text-green-400 md:text-base">{t.banner}</p>
-
-      {/* Heading + subtitle */}
-      <h1
-        className="mt-4 text-4xl font-bold tracking-tight md:text-6xl"
-        style={{ color: "var(--color-editor-text)" }}
-      >
-        {t.title}
-      </h1>
-      <p className="mt-2 font-mono text-sm opacity-50 md:text-base">{`// ${t.subtitle}`}</p>
-
-      <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
-        {/* Left — find me on */}
-        <section>
-          <SectionHeading>{t.findMeOn}</SectionHeading>
-          <ul className="mt-4 flex flex-col gap-3">
-            {data.socialLinks.map((link) => {
-              const Icon = getIcon(link.icon);
-              const color = BRAND_COLOR[link.icon] ?? "var(--color-editor-text)";
-              const external = link.href.startsWith("http") || link.href.startsWith("mailto");
-              return (
-                <li key={link.label}>
+    <div className="@container mx-auto w-full max-w-6xl px-5 pt-4 pb-12 md:px-10">
+      <PageHeader title={t.title} subtitle={t.subtitle} icon={FiMail} badge={FiSend} />
+      <div className="grid items-start gap-6 border-t border-[var(--color-border)] pt-6 @3xl:grid-cols-[2fr_3fr]">
+        <section className="min-w-0">
+          <h2 className="mb-4 text-xl font-semibold">{t.findMeOn}</h2>
+          <div className="grid gap-3">
+            {data.socialLinks
+              .filter((link) => link.href !== "#")
+              .map((link) => {
+                const Icon = getIcon(link.icon);
+                return (
                   <a
+                    key={link.icon}
                     href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-white/5"
-                    style={{
-                      borderColor: "var(--color-border)",
-                      background: "var(--color-sidebar-hover)",
-                    }}
+                    target={link.href.startsWith("https:") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className="group bg-sidebar flex items-center gap-3 rounded-xl border border-[var(--color-border)] p-3 transition-colors hover:border-[var(--color-accent)]"
                   >
-                    <span
-                      className="grid h-9 w-9 shrink-0 place-items-center rounded-md"
-                      style={{ background: "var(--color-copilot-input-bg)" }}
-                      aria-hidden="true"
-                    >
-                      {Icon && <Icon className="h-4 w-4" style={{ color }} />}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className="block font-mono text-xs font-semibold tracking-wide uppercase"
-                        style={{ color }}
-                      >
-                        {link.label}
+                    {Icon && (
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[var(--color-sidebar-hover)] text-xl text-[var(--color-accent)]">
+                        <Icon aria-hidden />
                       </span>
-                      {link.handle && (
-                        <span dir="ltr" className="block truncate text-xs opacity-60">
-                          {link.handle}
-                        </span>
-                      )}
-                    </span>
-                    {external && (
-                      <VscChevronRight
-                        className="h-4 w-4 shrink-0 opacity-40 rtl:-scale-x-100"
-                        aria-hidden="true"
-                      />
                     )}
+                    <span className="min-w-0">
+                      <span className="text-sm font-semibold">{link.label}</span>
+                      <bdi className="text-sidebar-fg mt-1 block text-xs wrap-anywhere">
+                        {link.handle}
+                      </bdi>
+                    </span>
+                    <FiArrowUpRight
+                      className="text-sidebar-fg ms-auto shrink-0 group-hover:text-[var(--color-accent)]"
+                      aria-hidden
+                    />
                   </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        {/* Right — send a message */}
-        <section>
-          <SectionHeading>{t.sendMessage}</SectionHeading>
-          <div className="mt-4">
-            <ContactForm t={t} recipient={data.email} />
+                );
+              })}
           </div>
+          <p className="text-sidebar-fg mt-5 flex flex-wrap items-center gap-2 text-xs">
+            <FiMapPin aria-hidden />
+            {data.location}
+            <bdi>{data.timezone}</bdi>
+          </p>
+        </section>
+        <section className="bg-sidebar min-w-0 rounded-2xl border border-[var(--color-border)] p-5 @2xl:p-6">
+          <h2 className="mb-5 text-xl font-semibold">{t.sendMessage}</h2>
+          <ContactForm t={t} recipient={data.email} />
         </section>
       </div>
     </div>

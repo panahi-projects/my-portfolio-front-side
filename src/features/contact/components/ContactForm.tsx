@@ -7,10 +7,8 @@ import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { VscCheck, VscError } from "react-icons/vsc";
 import emailjs from "@emailjs/browser";
-import { contact } from "@/content/contact";
-
-/** Owner inbox — submissions are delivered here. */
-const TO_EMAIL = "panahi.projects@gmail.com";
+import type { contact } from "@/content/contact";
+import type { fa } from "@/content/fa";
 
 /**
  * EmailJS configuration, read from public env vars (safe to expose by design —
@@ -27,8 +25,13 @@ const isEmailJsConfigured = () =>
 
 type Status = "idle" | "success" | "error";
 
-export function ContactForm() {
-  const t = contact;
+export function ContactForm({
+  t,
+  recipient,
+}: {
+  t: typeof contact | typeof fa.contact;
+  recipient: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
 
   const schema = useMemo(
@@ -63,7 +66,7 @@ export function ContactForm() {
     if (!isEmailJsConfigured()) {
       const body = `${values.message}\n\n— ${values.name} (${values.email})`;
       window.location.assign(
-        `mailto:${TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       );
       reset();
       setStatus("success");
@@ -81,7 +84,7 @@ export function ContactForm() {
           email: values.email,
           subject,
           message: values.message,
-          to_email: TO_EMAIL,
+          to_email: recipient,
         },
         { publicKey: EMAILJS.publicKey! }
       );
@@ -131,6 +134,7 @@ export function ContactForm() {
         {renderLabel("email", true)}
         <input
           type="email"
+          dir="ltr"
           placeholder={t.form.stringPlaceholder}
           className="w-full rounded-md border px-3 py-2 text-sm outline-none placeholder:opacity-40 focus:border-[var(--color-accent)]"
           style={inputStyle}
@@ -170,7 +174,9 @@ export function ContactForm() {
         className="flex items-center justify-center gap-2 rounded-md px-4 py-2.5 font-mono text-sm font-medium transition-opacity disabled:opacity-60"
         style={{ background: "var(--color-accent)", color: "var(--color-editor-bg)" }}
       >
-        <span aria-hidden="true">→</span>
+        <span className="rtl:-scale-x-100" aria-hidden="true">
+          →
+        </span>
         <span>{isSubmitting ? t.form.sending : t.form.submit}</span>
       </button>
 
@@ -186,7 +192,7 @@ export function ContactForm() {
             role="status"
           >
             <VscCheck className="h-4 w-4" aria-hidden="true" />
-            {t.form.success}
+            {isEmailJsConfigured() ? t.form.success : t.form.draft}
           </motion.p>
         )}
         {status === "error" && (
@@ -205,7 +211,9 @@ export function ContactForm() {
         )}
       </AnimatePresence>
 
-      <p className="font-mono text-[11px] opacity-40">{t.footer}</p>
+      <p className="font-mono text-[11px] opacity-40">
+        {isEmailJsConfigured() ? t.footer : t.mailto}
+      </p>
     </form>
   );
 }

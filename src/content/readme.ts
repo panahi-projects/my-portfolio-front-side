@@ -4,18 +4,16 @@ export const readme = {
   /** Markdown body rendered on the README page. */
   body: `# Hi there 👋, I'm Saeed Panahi
 
-> **Senior Software Engineer** · 7+ years building high-performance, scalable web apps.
+> **Senior Software Engineer** · Full-stack developer with 7+ years building web applications.
 > 📍 Shiraz, Iran · ✉️ [panahi.projects@gmail.com](mailto:panahi.projects@gmail.com) · 🌐 [panahi-projects.ir](https://panahi-projects.ir)
 
 ---
 
 ## 👩‍💻 About Me
 
-I'm a seasoned software engineer with a passion for building intuitive, user-friendly
-interfaces. I'm currently honing my craft as a front-end developer at **Balinex**, where I
-work with cutting-edge tech like **JavaScript**, **Next.js**, **TypeScript**, **React**,
-**CSS** and **Jest**. Over 7+ years I've collaborated with diverse teams, solved complex
-problems, and delivered high-quality solutions that meet real user needs.
+I'm a full-stack developer working with **TypeScript** and **Python**. I build interfaces
+with **React** and **Next.js**, design APIs with **FastAPI** and **Nest.js**, and work
+with **MongoDB** and **Redis**. At **Balinex**, I build the crypto wallet experience.
 
 When I'm not coding, you'll find me exploring new tech and tools to stay ahead of the curve —
 attending webinars, joining online communities, and experimenting with personal projects.
@@ -26,7 +24,7 @@ browse, fork, or contribute. I'm always open to feedback, suggestions, and colla
 
 ## 🚀 What I do
 
-- **Front-End Engineering** — React.js, Next.js, Vue/Nuxt, TypeScript
+- **Full-Stack Engineering** — React.js, Next.js, Vue/Nuxt, Nest.js, Python, FastAPI
 - **Design Systems & Form Builders** — reusable, themeable component libraries
 - **Performance** — Core Web Vitals, SSR/SSG/ISR, Technical SEO
 - **Quality** — TDD with Jest, Vitest & RTL; SOLID & DDD; CI/CD
@@ -35,8 +33,8 @@ browse, fork, or contribute. I'm always open to feedback, suggestions, and colla
 
 \`\`\`json
 {
-  "languages":  ["JavaScript", "TypeScript", "HTML5", "CSS3", "C#"],
-  "frameworks": ["React", "Next.js", "Vue", "Nuxt", "NestJS", "Express"],
+  "languages":  ["JavaScript", "TypeScript", "Python", "HTML5", "CSS3", "C#"],
+  "frameworks": ["React", "Next.js", "Vue", "Nuxt", "Nest.js", "FastAPI", "Express"],
   "styling":    ["Tailwind CSS", "Sass", "MUI", "Shadcn/ui", "Bootstrap"],
   "state":      ["Zustand", "Redux"],
   "testing":    ["Jest", "Vitest", "RTL"],

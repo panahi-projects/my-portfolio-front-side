@@ -1,8 +1,8 @@
 import type { HobbiesData } from "@/features/hobbies/types";
-import { hobbiesMock } from "./mock/hobbies.mock";
+import type { Locale } from "@/content/locale";
+import { getContent } from "../content/content";
 
 /** Returns the Passions / Hobbies page data. */
-export async function getHobbiesData(): Promise<HobbiesData> {
-  // TODO: Replace with real API call
-  return hobbiesMock;
+export async function getHobbiesData(locale: Locale = "en"): Promise<HobbiesData> {
+  return getContent(locale, "hobbies");
 }

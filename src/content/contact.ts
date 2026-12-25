@@ -15,8 +15,10 @@ export const contact = {
     sending: "sending...",
     required: "required",
     invalidEmail: "enter a valid email",
+    draft: "Send the draft in your email app to complete delivery.",
     success: "Message sent! I'll get back to you soon.",
     error: "Couldn't send right now — please email me directly.",
   },
+  mailto: "// opens a draft in your email app",
   footer: "// sends straight to my inbox via EmailJS ✉️",
 } as const;

@@ -1,5 +1,8 @@
 "use client";
 
+import type { Locale } from "@/content/locale";
+import { LanguageSwitch } from "../LanguageSwitch";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { VscMenu, VscClose, VscSettingsGear, VscSparkle, VscSearch } from "react-icons/vsc";
@@ -11,7 +14,7 @@ import { CopilotPaneTrigger, useCopilotPane } from "@/features/layout/components
 import { GitStatus } from "@/features/layout/components/GitStatus";
 import { useSettings } from "@/features/theme/hooks/useSettings";
 
-export function MobileNav() {
+export function MobileNav({ locale = "en" }: { locale?: Locale }) {
   const pathname = usePathname();
   const activePage = findPageByPath(pathname);
   const [open, setOpen] = useState(false);
@@ -65,6 +68,7 @@ export function MobileNav() {
         </span>
 
         <div className="ms-auto flex items-center gap-1">
+          <LanguageSwitch locale={locale} />
           <button
             type="button"
             onClick={toggleCopilot}

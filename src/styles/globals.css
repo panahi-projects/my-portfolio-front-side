@@ -34,8 +34,10 @@ body {
 }
 
 /* RTL: swap fallback fonts for Farsi-friendly stack. */
-[dir="rtl"] body {
+main[dir="rtl"],
+main[dir="rtl"] .font-mono {
   font-family: var(--font-sans), Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
 }
 
 /* Custom scrollbar matching active theme */

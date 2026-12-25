@@ -29,6 +29,7 @@ export function TrustedBySlider({ items }: { items: TrustedBy[] }) {
 
   return (
     <div
+      dir="ltr"
       className="group relative overflow-hidden rounded-lg border py-4"
       style={{ borderColor: "var(--color-border)", background: "var(--color-sidebar-hover)" }}
     >

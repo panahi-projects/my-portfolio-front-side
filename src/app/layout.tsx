@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/features/theme/context/ThemeContext";
 import { SettingsProvider } from "@/features/theme/context/SettingsContext";
 import { ThemeInitScript } from "@/features/theme/components/ThemeInitScript";
 import { DEFAULT_THEME } from "@/features/theme/constants/themes";
+import { getLocale } from "@/services/locale";
 import { AppShell } from "@/features/layout/components/AppShell";
 import { TabsProvider } from "@/features/layout/context/TabsContext";
 import { CopilotProvider } from "@/features/layout/context/CopilotContext";
@@ -48,7 +49,8 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const locale = await getLocale();
   return (
     <html
       lang="en"
@@ -64,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SettingsProvider>
             <TabsProvider>
               <CopilotProvider>
-                <AppShell>{children}</AppShell>
+                <AppShell locale={locale}>{children}</AppShell>
               </CopilotProvider>
             </TabsProvider>
           </SettingsProvider>

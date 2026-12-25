@@ -1,4 +1,5 @@
 export const hobbies = {
+  close: "Close",
   title: "Passions",
   subtitle: "life outside the editor",
   banner: "/* passions.tsx — life outside the editor 💜 */",

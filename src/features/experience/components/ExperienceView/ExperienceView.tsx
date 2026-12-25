@@ -1,18 +1,23 @@
+import type { Locale } from "@/content/locale";
+import { fa } from "@/content/fa";
 import { experience } from "@/content/experience";
 import type { ExperienceData } from "@/features/experience/types";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export async function ExperienceView({
+  data,
+  locale = "en",
+}: {
+  data: ExperienceData;
+  locale?: Locale;
+}) {
+  const t = locale === "fa" ? fa.experience : experience;
 
-/** "2022-01" → "Jan 2022". Falls back to the raw value if unparsable. */
-function formatMonth(value: string): string {
-  const [year, month] = value.split("-");
-  const idx = Number(month) - 1;
-  if (year && idx >= 0 && idx < 12) return `${MONTHS[idx]} ${year}`;
-  return value;
-}
-
-export async function ExperienceView({ data }: { data: ExperienceData }) {
-  const t = experience;
+  const formatter = new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
+    timeZone: "UTC",
+    month: "short",
+    year: "numeric",
+  });
+  const formatMonth = (value: string) => formatter.format(new Date(value + "-15T00:00:00Z"));
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">

@@ -22,10 +22,7 @@ const components: Components = {
     </h2>
   ),
   h3: ({ children }) => (
-    <h3
-      className="mt-6 mb-2 text-lg font-semibold"
-      style={{ color: "var(--color-accent)" }}
-    >
+    <h3 className="mt-6 mb-2 text-lg font-semibold" style={{ color: "var(--color-accent)" }}>
       {children}
     </h3>
   ),
@@ -50,8 +47,12 @@ const components: Components = {
       {children}
     </strong>
   ),
-  ul: ({ children }) => <ul className="my-3 ms-5 list-disc space-y-1.5 text-sm md:text-base">{children}</ul>,
-  ol: ({ children }) => <ol className="my-3 ms-5 list-decimal space-y-1.5 text-sm md:text-base">{children}</ol>,
+  ul: ({ children }) => (
+    <ul className="my-3 ms-5 list-disc space-y-1.5 text-sm md:text-base">{children}</ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="my-3 ms-5 list-decimal space-y-1.5 text-sm md:text-base">{children}</ol>
+  ),
   li: ({ children }) => <li style={{ opacity: 0.88 }}>{children}</li>,
   blockquote: ({ children }) => (
     <blockquote
@@ -78,6 +79,7 @@ const components: Components = {
   },
   pre: ({ children }) => (
     <pre
+      dir="ltr"
       className="my-4 overflow-x-auto rounded-lg border p-4 font-mono text-[13px] leading-relaxed"
       style={{
         background: "var(--color-copilot-input-bg)",

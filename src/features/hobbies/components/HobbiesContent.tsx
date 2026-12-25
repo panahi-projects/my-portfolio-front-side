@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { VscClose } from "react-icons/vsc";
-import { hobbies as t } from "@/content/hobbies";
+import type { hobbies } from "@/content/hobbies";
 import type { HobbiesData, Painting } from "@/features/hobbies/types";
 
 const fadeUp = {
@@ -27,7 +27,13 @@ function SectionHeading({ emoji, children }: { emoji: string; children: React.Re
   );
 }
 
-export function HobbiesContent({ data }: { data: HobbiesData }) {
+export function HobbiesContent({
+  data,
+  t,
+}: {
+  data: HobbiesData;
+  t: Record<keyof typeof hobbies, string>;
+}) {
   const [active, setActive] = useState<Painting | null>(null);
 
   return (
@@ -146,7 +152,10 @@ export function HobbiesContent({ data }: { data: HobbiesData }) {
               <span className="text-3xl" aria-hidden="true">
                 {spot.emoji}
               </span>
-              <p className="mt-2 text-sm font-semibold" style={{ color: "var(--color-editor-text)" }}>
+              <p
+                className="mt-2 text-sm font-semibold"
+                style={{ color: "var(--color-editor-text)" }}
+              >
                 {spot.destination}
               </p>
               <p className="mt-0.5 text-xs leading-relaxed opacity-60">{spot.note}</p>
@@ -231,7 +240,7 @@ export function HobbiesContent({ data }: { data: HobbiesData }) {
                 <button
                   type="button"
                   onClick={() => setActive(null)}
-                  aria-label="Close"
+                  aria-label={t.close}
                   className="grid h-8 w-8 place-items-center rounded hover:bg-white/10"
                 >
                   <VscClose className="h-5 w-5" aria-hidden="true" />

@@ -1,9 +1,12 @@
 "use client";
 
+import type { Locale } from "@/content/locale";
+import { LanguageSwitch } from "../LanguageSwitch";
+
 import { VscSearch } from "react-icons/vsc";
 import { common } from "@/content/common";
 
-export function TitleBar() {
+export function TitleBar({ locale = "en" }: { locale?: Locale }) {
   return (
     <header
       className="relative flex h-8 shrink-0 items-center px-3 text-xs select-none"
@@ -34,6 +37,9 @@ export function TitleBar() {
             <span>P</span>
           </span>
         </div>
+      </div>
+      <div className="relative ms-auto">
+        <LanguageSwitch locale={locale} />
       </div>
     </header>
   );

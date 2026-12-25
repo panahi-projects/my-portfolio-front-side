@@ -1,8 +1,8 @@
 import type { AboutData } from "@/features/about/types";
-import { aboutMock } from "./mock/about.mock";
+import type { Locale } from "@/content/locale";
+import { getContent } from "../content/content";
 
 /** Returns the About page data. */
-export async function getAboutData(): Promise<AboutData> {
-  // TODO: Replace with real API call
-  return aboutMock;
+export async function getAboutData(locale: Locale = "en"): Promise<AboutData> {
+  return getContent(locale, "about");
 }

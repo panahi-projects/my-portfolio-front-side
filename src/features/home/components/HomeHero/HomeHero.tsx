@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
-import { home } from "@/content/home";
 import type { HomeData } from "@/features/home/types";
 import { getIcon } from "@/features/home/constants/icons";
 import { TypingTagline } from "@/features/home/components/TypingTagline";
@@ -8,6 +7,10 @@ import { TypingTagline } from "@/features/home/components/TypingTagline";
 /** Keywords highlighted (accent color) inside the intro paragraph. */
 const INTRO_KEYWORDS = [
   "Senior Software Engineer",
+  "full-stack developer",
+  "مهندس ارشد نرم‌افزار",
+  "توسعه‌دهندهٔ فول‌استک",
+  "بالینکس",
   "7+ years",
   "clean code",
   "UX",
@@ -32,12 +35,10 @@ function highlight(text: string, keywords: string[]): ReactNode {
 }
 
 export async function HomeHero({ data }: { data: HomeData }) {
-  const t = home;
-
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">
       {/* Green code-comment banner */}
-      <p className="font-mono text-sm text-green-400 md:text-base">{t.banner}</p>
+      <p className="font-mono text-sm text-green-400 md:text-base">{data.banner}</p>
 
       {/* Name */}
       <h1 className="mt-4 text-5xl leading-[1.05] font-bold tracking-tight md:text-7xl">
@@ -145,6 +146,7 @@ export async function HomeHero({ data }: { data: HomeData }) {
             }}
           >
             <span
+              dir="ltr"
               className="text-3xl font-bold md:text-4xl"
               style={{ color: "var(--color-editor-text)" }}
             >

@@ -12,7 +12,15 @@ const TILT = 6;
  * A single project card with a pointer-tracking 3D tilt and an accent glow that
  * follows the cursor. Image on top, title + subtitle + tech chips below.
  */
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({
+  project,
+  index,
+  actionLabel,
+}: {
+  project: Project;
+  index: number;
+  actionLabel: string;
+}) {
   const ref = useRef<HTMLAnchorElement>(null);
 
   // Cursor position within the card, as a percentage (0–100).
@@ -62,7 +70,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     >
       <span
         className="absolute inset-0 rounded-xl"
-        style={{ border: "1px solid var(--color-border)", background: "var(--color-sidebar-hover)" }}
+        style={{
+          border: "1px solid var(--color-border)",
+          background: "var(--color-sidebar-hover)",
+        }}
         aria-hidden="true"
       />
       {/* cursor-follow glow */}
@@ -126,9 +137,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           className="mt-4 flex items-center gap-1 font-mono text-xs font-medium"
           style={{ color: project.accent }}
         >
-          view project
+          {actionLabel}
           <VscArrowRight
-            className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:translate-x-1"
+            className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
             aria-hidden="true"
           />
         </span>

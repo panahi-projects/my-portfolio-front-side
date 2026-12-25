@@ -1,10 +1,12 @@
+import type { Locale } from "@/content/locale";
+import { fa } from "@/content/fa";
 import { skills } from "@/content/skills";
 import type { SkillsData } from "@/features/skills/types";
 import { barColor } from "@/features/skills/constants/colors";
 import { SkillBar } from "@/features/skills/components/SkillBar";
 
-export async function SkillsView({ data }: { data: SkillsData }) {
-  const t = skills;
+export async function SkillsView({ data, locale = "en" }: { data: SkillsData; locale?: Locale }) {
+  const t = locale === "fa" ? fa.skills : skills;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">
@@ -40,6 +42,7 @@ export async function SkillsView({ data }: { data: SkillsData }) {
                   proficiency={skill.proficiency}
                   color={barColor(i)}
                   icon={skill.icon}
+                  locale={locale}
                 />
               ))}
             </div>

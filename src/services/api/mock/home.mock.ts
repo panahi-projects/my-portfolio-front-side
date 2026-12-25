@@ -1,25 +1,27 @@
 import type { HomeData } from "@/features/home/types";
+import { home } from "@/content/home";
 
 export const homeMock: HomeData = {
+  banner: home.banner,
   name: "Saeed",
   lastName: "Panahi",
   title: "Senior Software Engineer",
   tagline: [
-    "Building high-performance UIs",
+    "Building full-stack web applications",
     "Crafting clean, maintainable code",
     "Shipping delightful user experiences",
-    "Turning ideas into interfaces",
-    "Optimizing Core Web Vitals",
+    "Designing APIs with FastAPI and Nest.js",
+    "Connecting React to Python and Node.js",
   ],
   intro:
-    "I'm a Senior Software Engineer with 7+ years of experience building intuitive, " +
-    "performant interfaces. I work at the intersection of clean code and great UX, " +
-    "currently crafting the crypto wallet experience at Balinex.",
+    "I'm a Senior Software Engineer with 7+ years of experience building web applications. " +
+    "As a full-stack developer, I work across React interfaces, Python and Node.js APIs, " +
+    "and databases. At Balinex, I build the crypto wallet experience.",
   roleChips: [
     { label: "Senior Software Engineer", dotColor: "#c084fc" },
-    { label: "Front-End Developer", dotColor: "#4ade80" },
+    { label: "Forward Development Engineering", dotColor: "#4ade80" },
     { label: "Full-Stack Developer", dotColor: "#f59e0b" },
-    { label: "JS · TS · React · Next.js", dotColor: "#38bdf8" },
+    { label: "React · Next.js · Python · Nest.js", dotColor: "#38bdf8" },
     { label: "Balinex", isCompany: true },
   ],
   ctaButtons: [

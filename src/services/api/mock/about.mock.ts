@@ -3,17 +3,17 @@ import type { AboutData } from "@/features/about/types";
 export const aboutMock: AboutData = {
   bio:
     "I'm Saeed Panahi, a Senior Software Engineer with 7+ years of experience building " +
-    "high-performance, scalable web applications. I'm an expert in React.js, Next.js and " +
-    "TypeScript with a strong focus on clean code, UI/UX collaboration and Agile development. " +
-    "I currently craft the crypto wallet experience at Balinex, and I have a proven history of " +
-    "driving efficiency, modularizing systems and delivering measurable business results.",
+    "web applications. As a full-stack developer, I build interfaces with React.js and Next.js, " +
+    "design APIs with TypeScript, Nest.js, Python and FastAPI, and work with MongoDB and Redis. " +
+    "I currently build the crypto wallet experience at Balinex.",
   location: "Shiraz, Iran",
   availabilityStatus: "Open to opportunities & collaborations",
   currentFocus: [
     {
       emoji: "⚡",
-      title: "Performance-first UIs",
-      description: "Optimizing Core Web Vitals for instant, accessible experiences on any device.",
+      title: "Full-stack performance",
+      description:
+        "Improving performance from database queries and API responses to Core Web Vitals.",
     },
     {
       emoji: "🧩",

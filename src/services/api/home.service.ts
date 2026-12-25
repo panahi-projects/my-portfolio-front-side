@@ -1,8 +1,8 @@
 import type { HomeData } from "@/features/home/types";
-import { homeMock } from "./mock/home.mock";
+import type { Locale } from "@/content/locale";
+import { getContent } from "../content/content";
 
 /** Returns the Home page data. */
-export async function getHomeData(): Promise<HomeData> {
-  // TODO: Replace with real API call
-  return homeMock;
+export async function getHomeData(locale: Locale = "en"): Promise<HomeData> {
+  return getContent(locale, "home");
 }

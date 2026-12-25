@@ -1,10 +1,19 @@
-import { projects as t } from "@/content/projects";
+import type { Locale } from "@/content/locale";
+import { fa } from "@/content/fa";
+import { projects } from "@/content/projects";
 import type { ProjectsData } from "@/features/projects/types";
 import { TrustedBySlider } from "@/features/projects/components/TrustedBySlider";
 import { ProjectsBackground } from "@/features/projects/components/ProjectsBackground";
 import { ProjectCard } from "@/features/projects/components/ProjectCard";
 
-export async function ProjectsView({ data }: { data: ProjectsData }) {
+export async function ProjectsView({
+  data,
+  locale = "en",
+}: {
+  data: ProjectsData;
+  locale?: Locale;
+}) {
+  const t = locale === "fa" ? fa.projects : projects;
   return (
     <div className="relative">
       <ProjectsBackground />
@@ -46,7 +55,12 @@ export async function ProjectsView({ data }: { data: ProjectsData }) {
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {data.projects.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} index={i} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={i}
+                actionLabel={t.viewProject}
+              />
             ))}
           </div>
         </section>

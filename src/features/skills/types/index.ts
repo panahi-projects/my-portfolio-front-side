@@ -5,7 +5,7 @@ export interface Skill {
   /** Icon slug (devicon-style), e.g. "react", "typescript". */
   icon: string;
   /** Proficiency as a percentage, 0–100. Drives the progress bar fill. */
-  proficiency: number;
+  proficiency: number | null;
 }
 
 export interface SkillCategory {

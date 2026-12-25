@@ -1,8 +1,8 @@
 import type { ExperienceData } from "@/features/experience/types";
-import { experienceMock } from "./mock/experience.mock";
+import type { Locale } from "@/content/locale";
+import { getContent } from "../content/content";
 
 /** Returns the Experience page data. */
-export async function getExperienceData(): Promise<ExperienceData> {
-  // TODO: Replace with real API call
-  return experienceMock;
+export async function getExperienceData(locale: Locale = "en"): Promise<ExperienceData> {
+  return getContent(locale, "experience");
 }

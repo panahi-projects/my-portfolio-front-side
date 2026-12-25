@@ -14,6 +14,10 @@ import { contactMock } from "@/services/api/mock/contact.mock";
 import { projectsMock } from "@/services/api/mock/projects.mock";
 import { hobbiesMock } from "@/services/api/mock/hobbies.mock";
 
+jest.mock("@/services/content/repository", () => ({
+  repository: { read: async () => ({ revision: "", values: {} }) },
+}));
+
 describe("mock API services", () => {
   it("getHomeData returns the typed home mock", async () => {
     const data = await getHomeData();

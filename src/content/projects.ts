@@ -1,4 +1,5 @@
 export const projects = {
+  viewProject: "view project",
   title: "Projects",
   subtitle: "things I've designed, built & shipped",
   banner: "// projects.js — things I've designed, built & shipped",

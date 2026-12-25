@@ -1,8 +1,8 @@
 import type { ContactData } from "@/features/contact/types";
-import { contactMock } from "./mock/contact.mock";
+import type { Locale } from "@/content/locale";
+import { getContent } from "../content/content";
 
 /** Returns the Contact page data. */
-export async function getContactData(): Promise<ContactData> {
-  // TODO: Replace with real API call
-  return contactMock;
+export async function getContactData(locale: Locale = "en"): Promise<ContactData> {
+  return getContent(locale, "contact");
 }

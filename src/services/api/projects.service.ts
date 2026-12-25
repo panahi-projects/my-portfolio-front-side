@@ -1,8 +1,8 @@
 import type { ProjectsData } from "@/features/projects/types";
-import { projectsMock } from "./mock/projects.mock";
+import type { Locale } from "@/content/locale";
+import { getContent } from "../content/content";
 
 /** Returns the Projects page data. */
-export async function getProjectsData(): Promise<ProjectsData> {
-  // TODO: Replace with real API call
-  return projectsMock;
+export async function getProjectsData(locale: Locale = "en"): Promise<ProjectsData> {
+  return getContent(locale, "projects");
 }

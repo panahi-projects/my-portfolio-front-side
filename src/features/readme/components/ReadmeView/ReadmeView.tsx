@@ -1,9 +1,9 @@
 import { readme } from "@/content/readme";
 import { Markdown } from "@/features/readme/components/Markdown";
 
-export async function ReadmeView() {
-  const t = readme;
-
+export async function ReadmeView({
+  data: t = readme,
+}: { data?: { banner: string; body: string } } = {}) {
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-8 md:px-10 md:py-12">
       {/* Markdown-comment banner */}

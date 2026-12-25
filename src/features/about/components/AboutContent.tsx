@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { VscCloudDownload } from "react-icons/vsc";
 import Image from "next/image";
-import { about as t } from "@/content/about";
+import type { about } from "@/content/about";
 import type { AboutData } from "@/features/about/types";
 
 /** Keywords highlighted (accent) inside the bio paragraph. */
@@ -70,7 +70,13 @@ const inViewProps = {
 
 /** Animated body of the About page: photo reveal, bio card, focus + education
  *  cards that fade up on scroll, and the CV button. */
-export function AboutContent({ data }: { data: AboutData }) {
+export function AboutContent({
+  data,
+  t,
+}: {
+  data: AboutData;
+  t: Record<keyof typeof about, string>;
+}) {
   return (
     <>
       {/* Bio card */}
@@ -82,12 +88,12 @@ export function AboutContent({ data }: { data: AboutData }) {
         style={cardStyle}
       >
         <motion.div
-          className="absolute -top-8 right-4"
+          className="absolute end-4 -top-8"
           initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
           animate={{ opacity: 0.25, scale: 1, rotate: 0 }}
           transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
         >
-          <Image src={"/assets/images/my-photo.webp"} alt="my-photo" width={360} height={360} />
+          <Image src={"/assets/images/my-photo.webp"} alt="" width={360} height={360} />
         </motion.div>
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
           <span className="flex items-center gap-1.5">
@@ -104,7 +110,7 @@ export function AboutContent({ data }: { data: AboutData }) {
           <span className="opacity-60">{data.location}</span>
         </div>
         <p
-          className="text-sm leading-relaxed md:text-base lg:pr-64"
+          className="text-sm leading-relaxed md:text-base lg:pe-64"
           style={{ color: "var(--color-editor-text)", opacity: 0.85 }}
         >
           {highlight(data.bio, BIO_KEYWORDS)}

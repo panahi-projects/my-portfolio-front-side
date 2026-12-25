@@ -1,3 +1,5 @@
+import type { Locale } from "@/content/locale";
+import { fa } from "@/content/fa";
 import { VscChevronRight } from "react-icons/vsc";
 import { contact } from "@/content/contact";
 import type { ContactData } from "@/features/contact/types";
@@ -26,8 +28,8 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
   );
 }
 
-export async function ContactView({ data }: { data: ContactData }) {
-  const t = contact;
+export async function ContactView({ data, locale = "en" }: { data: ContactData; locale?: Locale }) {
+  const t = locale === "fa" ? fa.contact : contact;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-8 md:px-10 md:py-12">
@@ -79,11 +81,16 @@ export async function ContactView({ data }: { data: ContactData }) {
                         {link.label}
                       </span>
                       {link.handle && (
-                        <span className="block truncate text-xs opacity-60">{link.handle}</span>
+                        <span dir="ltr" className="block truncate text-xs opacity-60">
+                          {link.handle}
+                        </span>
                       )}
                     </span>
                     {external && (
-                      <VscChevronRight className="h-4 w-4 shrink-0 opacity-40" aria-hidden="true" />
+                      <VscChevronRight
+                        className="h-4 w-4 shrink-0 opacity-40 rtl:-scale-x-100"
+                        aria-hidden="true"
+                      />
                     )}
                   </a>
                 </li>
@@ -96,7 +103,7 @@ export async function ContactView({ data }: { data: ContactData }) {
         <section>
           <SectionHeading>{t.sendMessage}</SectionHeading>
           <div className="mt-4">
-            <ContactForm />
+            <ContactForm t={t} recipient={data.email} />
           </div>
         </section>
       </div>

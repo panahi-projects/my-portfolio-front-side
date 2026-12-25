@@ -1,7 +1,7 @@
 /** Data contract for the Home page (hero section). */
 
 export interface RoleChip {
-  /** Display label, e.g. "Frontend Developer". */
+  /** Display label, e.g. "Full-Stack Developer". */
   label: string;
   /** Optional dot color (CSS color or theme var) shown before the label. */
   dotColor?: string;
@@ -30,6 +30,7 @@ export interface HomeStat {
 }
 
 export interface HomeData {
+  banner: string;
   /** First name, rendered in the editor foreground color. */
   name: string;
   /** Last name, rendered with the accent gradient. */

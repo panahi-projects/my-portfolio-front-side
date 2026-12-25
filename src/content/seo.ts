@@ -19,22 +19,24 @@ export const SITE = {
   /** Person / brand name. */
   name: "Saeed Panahi",
   /** Full default <title> and OG title for the home page. */
-  title: "Saeed Panahi — Senior Software Engineer",
+  title: "Saeed Panahi — Senior Software Engineer & Full-Stack Developer",
   /** Short label for og:site_name and the PWA manifest. */
   shortName: "Saeed's Portfolio",
   /** Applied to child page titles, e.g. "About · Saeed Panahi". */
   titleTemplate: "%s · Saeed Panahi",
   /** Site-wide fallback description. */
   description:
-    "Saeed Panahi — Senior Software Engineer with 7+ years building fast, accessible web apps in JavaScript, TypeScript, React & Next.js. Explore my work.",
+    "Saeed Panahi — Full-stack developer with 7+ years building web apps and APIs with React, Next.js, TypeScript, Python, FastAPI and Nest.js.",
   /** Farsi site-wide fallback description (Persian SEO signal). */
   descriptionFa:
-    "سعید پناهی — مهندس نرم‌افزار ارشد با بیش از ۷ سال تجربه در ساخت وب‌اپلیکیشن‌های سریع و دسترس‌پذیر با جاوااسکریپت، تایپ‌اسکریپت، ری‌اکت و نکست. نمونه‌کارها را ببینید.",
+    "سعید پناهی — توسعه‌دهندهٔ فول‌استک و مهندس ارشد نرم‌افزار با بیش از ۷ سال تجربه در ساخت برنامه‌های وب و API با ری‌اکت، نکست، پایتون، FastAPI و Nest.js.",
   /** English + Farsi keywords — helps discoverability for Persian-language searches. */
   keywords: [
     "Saeed Panahi",
     "Senior Software Engineer",
-    "Frontend Developer",
+    "Python",
+    "FastAPI",
+    "Nest.js",
     "Full-stack Developer",
     "React",
     "React.js",
@@ -49,7 +51,7 @@ export const SITE = {
     "مهندس نرم‌افزار",
     "مهندس نرم‌افزار ارشد",
     "برنامه‌نویس",
-    "توسعه‌دهنده فرانت‌اند",
+    "توسعه‌دهنده فول‌استک",
     "توسعه‌دهنده وب",
     "ری‌اکت",
     "نکست جی‌اس",
@@ -140,9 +142,9 @@ export const pageSeo = {
   about: {
     title: "About",
     description:
-      "Meet Saeed Panahi — a Senior Software Engineer specializing in JavaScript, TypeScript, React & Next.js. My background, current focus and education.",
+      "Meet Saeed Panahi — a full-stack engineer working with TypeScript, React, Python and Node.js. My background, current focus and education.",
     descriptionFa:
-      "آشنایی با سعید پناهی — مهندس نرم‌افزار ارشد متخصص در جاوااسکریپت، تایپ‌اسکریپت، ری‌اکت و نکست. پیشینه، تمرکز فعلی و تحصیلات.",
+      "آشنایی با سعید پناهی — مهندس ارشد نرم‌افزار و توسعه‌دهندهٔ فول‌استک. پیشینه، تمرکز فعلی و تحصیلات.",
     path: "/about",
   },
   projects: {
@@ -156,9 +158,9 @@ export const pageSeo = {
   skills: {
     title: "Skills",
     description:
-      "Saeed Panahi's technical toolkit — JavaScript, TypeScript, React, Next.js and the technologies he builds production apps with.",
+      "Saeed Panahi's full-stack toolkit includes Python, FastAPI, Nest.js, React, Next.js and TypeScript.",
     descriptionFa:
-      "جعبه‌ابزار فنی سعید پناهی — جاوااسکریپت، تایپ‌اسکریپت، ری‌اکت، نکست و فناوری‌هایی که با آن‌ها اپلیکیشن‌های محصولی می‌سازد.",
+      "جعبه‌ابزار فنی سعید پناهی — پایتون، FastAPI، Nest.js، تایپ‌اسکریپت، ری‌اکت و نکست.",
     path: "/skills",
   },
   experience: {

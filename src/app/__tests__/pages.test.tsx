@@ -22,7 +22,7 @@ describe("page views render with mock data", () => {
     renderWithProviders(await HomeHero({ data: homeMock }));
     expect(screen.getByText("Saeed")).toBeInTheDocument();
     expect(screen.getByText("Panahi")).toBeInTheDocument();
-    expect(screen.getByText("Front-End Developer")).toBeInTheDocument();
+    expect(screen.getByText("Forward Development Engineering")).toBeInTheDocument();
     expect(screen.getByText("7+")).toBeInTheDocument();
   });
 
@@ -38,6 +38,9 @@ describe("page views render with mock data", () => {
     expect(screen.getByRole("heading", { name: "Skills" })).toBeInTheDocument();
     expect(screen.getByText("Languages")).toBeInTheDocument();
     expect(screen.getByText("React")).toBeInTheDocument();
+    for (const name of ["Python", "FastAPI", "Nest.js"]) {
+      expect(screen.getByText(name)).toBeInTheDocument();
+    }
     expect(screen.getAllByText("92%").length).toBeGreaterThan(0);
   });
 

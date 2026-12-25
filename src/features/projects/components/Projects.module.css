@@ -135,7 +135,6 @@
   transform: rotate(-12deg);
 }
 :is(
-    [data-project="form-builder"],
     [data-project="bityek-landing"],
     [data-project="wysiwyg-builder"],
     [data-project="vscode-portfolio"]
@@ -151,7 +150,6 @@
     linear-gradient(140deg, var(--project), #111827);
 }
 :is(
-    [data-project="form-builder"],
     [data-project="bityek-landing"],
     [data-project="wysiwyg-builder"],
     [data-project="vscode-portfolio"]
@@ -164,24 +162,10 @@
   top: 6px;
   left: 0.55rem;
 }
-[data-project="form-builder"] .panel svg {
-  margin-right: 3.7rem;
-  padding: 2px;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 0.25rem;
-  background: var(--tint);
-  color: #122240;
-}
-[data-project="form-builder"] .panel::after {
-  content: "";
-  position: absolute;
-  left: 2.75rem;
-  width: 3.2rem;
-  height: 0.3rem;
-  background: #fff;
-  top: 2.55rem;
-  box-shadow: 0 0.55rem #ffffff88;
+img.graphic {
+  transform: none;
+  max-width: none;
+  filter: drop-shadow(0 8px 12px #0004);
 }
 [data-project="shaygan-living"] .panel {
   width: 7rem;

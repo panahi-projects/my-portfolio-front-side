@@ -24,6 +24,7 @@ export const skillsMock: SkillsData = {
         { name: "Nest.js", icon: "nestjs" },
         { name: "Express.js", icon: "express" },
         { name: "React Hook Form", icon: "reacthookform" },
+        { name: "React Forminate", icon: "reactforminate" },
         { name: "Three.js", icon: "threejs" },
         { name: "React Three Fiber", icon: "reactthreefiber" },
         { name: "WebGL", icon: "webgl" },

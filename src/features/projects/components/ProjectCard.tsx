@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { reactForminateLogo } from "@/content/projects";
 import {
   FiArrowUpRight,
   FiCheck,
@@ -27,7 +28,6 @@ import styles from "./Projects.module.css";
 const symbols = {
   "balinex-wallet": [FiWifi, SiBitcoin],
   "referral-engine": [FiUserPlus, FiUser],
-  "form-builder": [FiCheck, FiMousePointer],
   "telecom-portals": [FiGlobe, FiSmartphone],
   "cafearz-perf": [FiTrendingUp, FiZap],
   "wysiwyg-builder": [FiLayout, FiMousePointer],
@@ -53,6 +53,18 @@ function Artwork({ project }: { project: Project }) {
         className="object-cover"
       />
     );
+  if (project.slug === "form-builder") {
+    return (
+      <Image
+        src={reactForminateLogo}
+        unoptimized
+        alt=""
+        width={96}
+        height={96}
+        className={styles.graphic}
+      />
+    );
+  }
   const [Icon, Badge] = symbols[project.slug as keyof typeof symbols] ?? [FiCode, FiGlobe];
   return (
     <div className={styles.graphic} data-project={project.slug}>

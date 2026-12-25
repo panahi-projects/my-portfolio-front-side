@@ -44,6 +44,10 @@ describe("page views render with mock data", () => {
     expect(screen.getByRole("heading", { name: "Skills" })).toBeInTheDocument();
     expect(screen.getByText("Languages")).toBeInTheDocument();
     expect(screen.getByText("React")).toBeInTheDocument();
+    expect(screen.getByText("React Forminate").closest("li")?.querySelector("img")).toHaveAttribute(
+      "src",
+      "/assets/logos/react-forminate-logo.webp"
+    );
     for (const name of ["Python", "FastAPI", "Nest.js"]) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
@@ -70,6 +74,9 @@ describe("page views render with mock data", () => {
     renderWithProviders(await ProjectsView({ data: projectsMock }));
     expect(screen.getByRole("heading", { name: "Projects" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Brands I’ve worked with" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Form Builder").closest("article")?.querySelector("img")
+    ).toHaveAttribute("src", "/assets/logos/react-forminate-logo.webp");
     for (const brand of projectsMock.trustedBy) {
       const website = screen.getByRole("link", { name: `${brand.name} ${brand.description}` });
       expect(website).toHaveAttribute("href", brand.href);

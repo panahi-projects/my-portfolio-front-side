@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { reactForminateLogo } from "@/content/projects";
 import type { IconType } from "react-icons";
 import {
   SiAngular,
@@ -111,7 +112,7 @@ export function SkillLogo({ skill }: { skill: Skill }) {
       width={36}
       height={36}
       unoptimized
-      src={`/assets/logos/${icon}.webp`}
+      src={icon === "reactforminate" ? reactForminateLogo : `/assets/logos/${icon}.webp`}
       className={`size-full object-contain ${icon === "express" || icon === "nextjs" ? "invert" : ""}`}
     />
   );

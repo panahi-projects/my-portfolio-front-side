@@ -1,3 +1,5 @@
+export const reactForminateLogo = "/assets/logos/react-forminate-logo.webp";
+
 export const projects = {
   viewProject: "View project",
   title: "Projects",

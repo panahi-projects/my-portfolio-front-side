@@ -3,10 +3,10 @@ import type { AboutData } from "@/features/about/types";
 
 export const aboutMock: AboutData = {
   bio:
-    "I'm Saeed Panahi, a Senior Software Engineer with 7+ years of experience building " +
+    "I'm Saeed Panahi, a Senior Software Engineer with 8+ years of experience building " +
     "web applications. As a full-stack developer, I build interfaces with React.js and Next.js, " +
     "design APIs with TypeScript, Nest.js, Python and FastAPI, and work with MongoDB and Redis. " +
-    "I currently build the crypto wallet experience at Balinex.",
+    "At Balinex, I redesigned the customer and admin panels, including the profile and dashboard.",
   location: "Shiraz, Iran",
   availabilityStatus: "Open to opportunities & collaborations",
   currentFocus: [
@@ -24,12 +24,13 @@ export const aboutMock: AboutData = {
     {
       emoji: "🧪",
       title: "Testing & quality",
-      description: "TDD with Jest, Vitest and RTL — keeping coverage above 80%.",
+      description:
+        "At Tecnotree, I helped bring test coverage above 80% through testing and code reviews.",
     },
     {
       emoji: "🤖",
       title: "AI-assisted engineering",
-      description: "Exploring AI agents & models to ship better software, faster.",
+      description: "Building workflows with n8n and connecting AI agents to tools through MCP.",
     },
   ],
   education: [

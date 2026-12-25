@@ -1,75 +1,9 @@
-"use client";
-
-import { Fragment, type ReactNode } from "react";
-import { motion } from "framer-motion";
-import { VscCloudDownload } from "react-icons/vsc";
-import Image from "next/image";
+import { MatrixPortrait } from "@/shared/components/MatrixPortrait/MatrixPortrait";
+import { FiDownload, FiMapPin } from "react-icons/fi";
+import { LuGraduationCap } from "react-icons/lu";
 import type { about } from "@/content/about";
 import type { AboutData } from "@/features/about/types";
 
-/** Keywords highlighted (accent) inside the bio paragraph. */
-const BIO_KEYWORDS = [
-  "Saeed Panahi",
-  "Senior Software Engineer",
-  "Balinex",
-  "7+ years",
-  "JavaScript",
-  "TypeScript",
-  "Next.js",
-  "React.js",
-];
-
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-function highlight(text: string, keywords: string[]): ReactNode {
-  if (keywords.length === 0) return text;
-  const pattern = new RegExp(`(${keywords.map(escapeRegExp).join("|")})`, "gi");
-  return text.split(pattern).map((part, i) =>
-    keywords.some((k) => k.toLowerCase() === part.toLowerCase()) ? (
-      <span key={i} style={{ color: "var(--color-accent)" }} className="font-medium">
-        {part}
-      </span>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    )
-  );
-}
-
-/** Teal section heading, e.g. "CURRENT FOCUS" (VS Code "type" color). */
-function SectionHeading({ children }: { children: ReactNode }) {
-  return (
-    <h2
-      className="font-mono text-sm font-semibold tracking-widest uppercase"
-      style={{ color: "#4ec9b0" }}
-    >
-      {children}
-    </h2>
-  );
-}
-
-const cardStyle = {
-  borderColor: "var(--color-border)",
-  background: "var(--color-sidebar-hover)",
-} as const;
-
-/** Entrance variant reused for cards that fade up as they scroll into view. */
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
-const staggerList = {
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-const inViewProps = {
-  initial: "hidden",
-  whileInView: "show",
-  viewport: { once: true, margin: "0px 0px -10% 0px" },
-} as const;
-
-/** Animated body of the About page: photo reveal, bio card, focus + education
- *  cards that fade up on scroll, and the CV button. */
 export function AboutContent({
   data,
   t,
@@ -79,125 +13,66 @@ export function AboutContent({
 }) {
   return (
     <>
-      {/* Bio card */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="relative mt-8 overflow-hidden rounded-lg border p-5 md:p-6"
-        style={cardStyle}
-      >
-        <motion.div
-          className="absolute end-4 -top-8"
-          initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
-          animate={{ opacity: 0.25, scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
-        >
-          <Image src={"/assets/images/my-photo.webp"} alt="" width={360} height={360} />
-        </motion.div>
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-          <span className="flex items-center gap-1.5">
-            <motion.span
-              className="h-2 w-2 rounded-full"
-              style={{ background: "#4ade80" }}
-              aria-hidden="true"
-              animate={{ opacity: [1, 0.3, 1] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <span style={{ color: "#4ade80" }}>{data.availabilityStatus}</span>
-          </span>
-          <span className="opacity-40">·</span>
-          <span className="opacity-60">{data.location}</span>
+      <section className="bg-sidebar grid items-center gap-5 rounded-2xl border border-[var(--color-border)] p-5 @xl:grid-cols-[10rem_1fr] @2xl:gap-8 @2xl:p-7 @3xl:grid-cols-[12rem_1fr]">
+        <MatrixPortrait labels={t} className="mx-auto w-36 rounded-2xl @xl:w-full" />
+        <div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <span className="inline-flex items-center gap-2 text-emerald-300">
+              <span className="size-2 rounded-full bg-current" />
+              {data.availabilityStatus}
+            </span>
+            <span className="text-sidebar-fg inline-flex items-center gap-2">
+              <FiMapPin aria-hidden />
+              {data.location}
+            </span>
+          </div>
+          <p className="mt-3 text-sm leading-7 @3xl:text-base @3xl:leading-7">{data.bio}</p>
+          <a
+            href={data.cvUrl}
+            download
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-[var(--color-editor-bg)] hover:brightness-110"
+          >
+            <FiDownload aria-hidden />
+            {t.downloadCv}
+          </a>
         </div>
-        <p
-          className="text-sm leading-relaxed md:text-base lg:pe-64"
-          style={{ color: "var(--color-editor-text)", opacity: 0.85 }}
-        >
-          {highlight(data.bio, BIO_KEYWORDS)}
-        </p>
-      </motion.div>
-
-      {/* Current focus */}
-      <section className="mt-10">
-        <SectionHeading>{t.currentFocus}</SectionHeading>
-        <motion.ul
-          variants={staggerList}
-          {...inViewProps}
-          className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2"
-        >
-          {data.currentFocus.map((item) => (
-            <motion.li
-              key={item.title}
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              className="flex items-start gap-3 rounded-lg border p-4"
-              style={cardStyle}
-            >
-              <span className="text-lg leading-none" aria-hidden="true">
-                {item.emoji}
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-medium" style={{ color: "var(--color-editor-text)" }}>
-                  {item.title}
-                </p>
-                <p className="mt-0.5 text-xs leading-relaxed opacity-60">{item.description}</p>
-              </div>
-            </motion.li>
-          ))}
-        </motion.ul>
       </section>
-
-      {/* Education */}
-      <section className="mt-10">
-        <SectionHeading>{t.education}</SectionHeading>
-        <motion.ul variants={staggerList} {...inViewProps} className="mt-4 flex flex-col gap-3">
-          {data.education.map((edu) => (
-            <motion.li
-              key={`${edu.institution}-${edu.period}`}
-              variants={fadeUp}
-              whileHover={{ y: -4 }}
-              className="flex items-start gap-3 rounded-lg border p-4"
-              style={cardStyle}
+      <h2 className="mt-8 mb-4 text-xl font-semibold">{t.currentFocus}</h2>
+      <ul className="grid gap-3 @xl:grid-cols-2">
+        {data.currentFocus.map((item, i) => (
+          <li
+            key={i}
+            className="group bg-sidebar flex gap-4 rounded-xl border border-[var(--color-border)] p-5 hover:border-[var(--color-accent)]"
+          >
+            <span
+              aria-hidden
+              className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--color-sidebar-hover)] text-xl motion-safe:transition-transform motion-safe:group-hover:-translate-y-1"
             >
-              <span className="text-lg leading-none" aria-hidden="true">
-                🎓
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium" style={{ color: "var(--color-editor-text)" }}>
-                  {edu.institution}
-                </p>
-                <p className="mt-0.5 text-xs opacity-70">{edu.degree}</p>
-              </div>
-              <span className="shrink-0 text-xs opacity-50">{edu.period}</span>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </section>
-
-      {/* Download CV */}
-      <motion.div
-        className="mt-8"
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <motion.a
-          href={data.cvUrl}
-          download
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.97 }}
-          className="inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium"
-          style={{
-            background: "var(--color-accent)",
-            borderColor: "var(--color-accent)",
-            color: "var(--color-editor-bg)",
-          }}
-        >
-          <VscCloudDownload className="h-4 w-4" aria-hidden="true" />
-          <span>{t.downloadCv}</span>
-        </motion.a>
-      </motion.div>
+              {item.emoji}
+            </span>
+            <div>
+              <h3 className="font-semibold">{item.title}</h3>
+              <p className="text-sidebar-fg mt-1.5 text-sm leading-relaxed">{item.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <h2 className="mt-8 mb-4 text-xl font-semibold">{t.education}</h2>
+      {data.education.map((edu, i) => (
+        <div key={i} className="flex items-start gap-4 border-t border-[var(--color-border)] py-5">
+          <LuGraduationCap
+            className="mt-0.5 size-6 shrink-0 text-[var(--color-accent)]"
+            aria-hidden
+          />
+          <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 className="font-semibold">{edu.degree}</h3>
+              <p className="text-sidebar-fg mt-1 text-sm">{edu.institution}</p>
+            </div>
+            <span className="text-sm text-[var(--color-accent)]">{edu.period}</span>
+          </div>
+        </div>
+      ))}
     </>
   );
 }

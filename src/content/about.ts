@@ -1,6 +1,6 @@
 export const about = {
   title: "About Me",
-  subtitle: "who I am · what I do · where I build",
+  subtitle: "My work, interests and education.",
   banner: "<!-- about.html - Saeed Panahi -->",
   currentFocus: "Current Focus",
   education: "Education",

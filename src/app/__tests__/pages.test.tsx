@@ -33,6 +33,10 @@ describe("page views render with mock data", () => {
 
   it("About", async () => {
     renderWithProviders(await AboutView({ data: aboutMock }));
+    expect(screen.getByAltText("Portrait of Saeed Panahi")).toHaveAttribute(
+      "src",
+      "/assets/images/myself.webp"
+    );
     expect(screen.getByRole("heading", { name: "About Me" })).toBeInTheDocument();
     expect(screen.getByText(aboutMock.availabilityStatus)).toBeInTheDocument();
     expect(screen.getByText(aboutMock.currentFocus[0].title)).toBeInTheDocument();

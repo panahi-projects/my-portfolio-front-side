@@ -54,6 +54,10 @@ export function HobbiesContent({
                   alt=""
                   className="object-contain"
                 />
+                <span
+                  aria-hidden
+                  className="to-editor/60 pointer-events-none absolute inset-0 bg-linear-to-br from-[var(--color-accent)]/30 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0 motion-safe:transition-opacity motion-safe:duration-300"
+                />
               </span>
               <span className="flex items-center justify-between gap-2 p-3 text-xs font-medium @xl:text-sm">
                 {p.title}

@@ -6,16 +6,16 @@ import remarkGfm from "remark-gfm";
 /** VS Code-flavored renderers for the markdown primitives. */
 const components: Components = {
   h1: ({ children }) => (
-    <h1
-      className="mt-8 mb-4 text-3xl font-bold tracking-tight first:mt-0 md:text-4xl"
+    <h2
+      className="mb-4 text-2xl font-bold tracking-tight @2xl:text-3xl"
       style={{ color: "var(--color-editor-text)" }}
     >
       {children}
-    </h1>
+    </h2>
   ),
   h2: ({ children }) => (
     <h2
-      className="mt-8 mb-3 border-b pb-2 text-xl font-semibold md:text-2xl"
+      className="mt-8 mb-3 border-b pb-3 text-lg font-semibold before:me-2 before:text-[var(--color-accent)] before:content-['#'] @2xl:text-xl"
       style={{ color: "var(--color-editor-text)", borderColor: "var(--color-border)" }}
     >
       {children}
@@ -56,7 +56,7 @@ const components: Components = {
   li: ({ children }) => <li style={{ opacity: 0.88 }}>{children}</li>,
   blockquote: ({ children }) => (
     <blockquote
-      className="my-4 border-s-2 ps-4 text-sm italic"
+      className="bg-editor my-5 rounded-lg border-s-2 px-5 py-1 text-sm"
       style={{ borderColor: "var(--color-accent)", opacity: 0.8 }}
     >
       {children}
@@ -80,7 +80,7 @@ const components: Components = {
   pre: ({ children }) => (
     <pre
       dir="ltr"
-      className="my-4 overflow-x-auto rounded-lg border p-4 font-mono text-[13px] leading-relaxed"
+      className="my-4 overflow-x-auto rounded-xl border p-4 font-mono text-[13px] leading-relaxed"
       style={{
         background: "var(--color-copilot-input-bg)",
         borderColor: "var(--color-border)",
@@ -91,9 +91,9 @@ const components: Components = {
     </pre>
   ),
   table: ({ children }) => (
-    <div className="my-4 overflow-x-auto">
+    <div className="my-4 overflow-x-auto rounded-lg">
       <table
-        className="w-full border-collapse text-sm"
+        className="w-full min-w-[32rem] border-collapse text-sm"
         style={{ color: "var(--color-editor-text)" }}
       >
         {children}

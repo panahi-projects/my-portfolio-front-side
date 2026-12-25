@@ -37,7 +37,7 @@ describe("mock API services", () => {
   it("getSkillsData returns the typed skills mock", async () => {
     const data = await getSkillsData();
     expect(data).toEqual(skillsMock);
-    expect(data.categories[0].skills[0]).toHaveProperty("proficiency");
+    expect(data.categories[0].skills[0]).toEqual({ name: "JavaScript", icon: "javascript" });
   });
 
   it("getExperienceData returns the typed experience mock", async () => {

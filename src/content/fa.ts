@@ -19,9 +19,9 @@ export const fa = {
   } satisfies Translation<typeof about>,
   skills: {
     title: "مهارت‌ها",
-    subtitle: "فناوری‌ها و ابزارهایی که استفاده می‌کنم",
-    banner: "// skills.json — فناوری‌ها و ابزارهای من",
-    jsonSubtitle: '{ "وضعیت": "همیشه در حال یادگیری", "اشتیاق": "بی‌اندازه" }',
+    subtitle:
+      "ابزارها و فناوری‌هایی که برای توسعهٔ فول‌استک، از رابط کاربری تا زیرساخت، به کار می‌برم.",
+    empty: "هنوز مهارتی منتشر نشده است.",
   } satisfies Translation<typeof skills>,
   experience: {
     title: "سوابق کاری",

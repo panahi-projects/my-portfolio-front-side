@@ -1,6 +1,5 @@
 export const skills = {
   title: "Skills",
-  subtitle: "tech stack & tools I actually use",
-  banner: "// skills.json — tech stack & tools I actually use",
-  jsonSubtitle: '{ "status": "always_learning", "passion": "immeasurable" }',
+  subtitle: "My toolkit for building full-stack applications, from interfaces to infrastructure.",
+  empty: "No skills published yet.",
 } as const;

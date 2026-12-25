@@ -41,7 +41,8 @@ describe("page views render with mock data", () => {
     for (const name of ["Python", "FastAPI", "Nest.js"]) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByText("92%").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    expect(screen.queryByText(/\d+%/)).not.toBeInTheDocument();
   });
 
   it("Experience", async () => {

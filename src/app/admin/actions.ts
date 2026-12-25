@@ -16,6 +16,7 @@ const messages = {
     limited: "Too many attempts. Try again in a minute.",
     expired: "Your session expired. Reload and sign in again.",
     invalid: "Check the field value. Links must use HTTPS, mailto or a local path.",
+    invalidSkills: "Give every skill a name and remove duplicate names within each category.",
     conflict: "This section changed since you opened it. Reload before editing again.",
     error: "Could not save your changes. Check the data directory and try again.",
     saved: "Changes published.",
@@ -27,6 +28,7 @@ const messages = {
     expired: "نشست شما پایان یافته است. صفحه را تازه کنید و دوباره وارد شوید.",
     invalid:
       "مقدار این فیلد را بررسی کنید. برای پیوند از HTTPS، mailto یا مسیر داخلی استفاده کنید.",
+    invalidSkills: "نام هر مهارت را وارد کنید و نام‌های تکراری هر دسته را حذف کنید.",
     conflict: "این بخش تغییر کرده است. قبل از ویرایش دوباره، صفحه را تازه کنید.",
     error: "ذخیره انجام نشد. پوشهٔ داده‌ها را بررسی کنید و دوباره تلاش کنید.",
     saved: "تغییرات منتشر شد.",

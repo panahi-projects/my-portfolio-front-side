@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Locale } from "@/content/locale";
 import { defaults, type Portfolio, type Section } from "./defaults";
 import { repository } from "./repository";
+import { parseCategories, storedCategories } from "./skills";
 
 const link = z.union([
   z.url({ protocol: /^https$/ }).refine((value) => value.startsWith("https://")),
@@ -15,9 +16,9 @@ const rules = {
   email: z.email(),
   dotColor: z.string().regex(/^#[0-9a-f]{6}$/i),
   accent: z.string().regex(/^#[0-9a-f]{6}$/i),
-  proficiency: z.string().regex(/^(?:100|\d{1,2})?$/),
 };
-const editable: Record<Section, string[]> = {
+type TextSection = Exclude<Section, "skills">;
+const editable: Record<TextSection, string[]> = {
   home: [
     "banner",
     "name",
@@ -44,7 +45,6 @@ const editable: Record<Section, string[]> = {
     "education.degree",
     "education.period",
   ],
-  skills: ["categories.name", "categories.skills.name", "categories.skills.proficiency"],
   experience: [
     "experiences.company",
     "experiences.role",
@@ -81,11 +81,11 @@ const editable: Record<Section, string[]> = {
 export type Field = {
   path: string;
   value: string;
-  kind: "text" | "number" | "color" | "email" | "textarea";
+  kind: "text" | "skills" | "color" | "email" | "textarea";
   maxLength: number;
 };
 
-function fieldsFor(section: Section, source: Portfolio[Section]) {
+function fieldsFor(section: TextSection, source: Portfolio[TextSection]) {
   const fields: Field[] = [];
   function visit(value: unknown, path: string) {
     if (value && typeof value === "object") {
@@ -98,14 +98,12 @@ function fieldsFor(section: Section, source: Portfolio[Section]) {
     }
     if (!editable[section].includes(path.replace(/\.\d+/g, ""))) return;
     const key = path.split(".").at(-1)!;
-    const number = key === "proficiency";
-    if (!number && typeof value !== "string") return;
+    if (typeof value !== "string") return;
     const long =
       ["body", "intro", "bio", "description", "subtitle", "note"].includes(key) ||
       path.includes(".achievements.");
-    const kind = number
-      ? "number"
-      : key === "email"
+    const kind =
+      key === "email"
         ? "email"
         : ["accent", "dotColor"].includes(key)
           ? "color"
@@ -132,6 +130,13 @@ function valid(field: Field, value: unknown): value is string {
 
 export async function getEditor(locale: Locale, section: Section) {
   const { revision, values } = await repository.read(locale, section);
+  if (section === "skills") {
+    const categories = storedCategories(defaults[locale].skills.categories, values);
+    const fields: Field[] = [
+      { kind: "skills", path: "categories", value: JSON.stringify(categories), maxLength: 65536 },
+    ];
+    return { revision, fields };
+  }
   const fields = fieldsFor(section, defaults[locale][section]);
   for (const field of fields) {
     const stored = values[field.path];
@@ -147,10 +152,16 @@ export async function saveSection(
   form: FormData
 ) {
   const values: Record<string, string> = {};
-  for (const field of fieldsFor(section, defaults[locale][section])) {
-    const value = form.get(field.path);
-    if (!valid(field, value)) return { error: "invalid" as const, field: field.path };
-    if (value !== field.value) values[field.path] = value;
+  if (section === "skills") {
+    const categories = parseCategories(form.get("categories"));
+    if (!categories) return { error: "invalidSkills" as const };
+    values.categories = JSON.stringify(categories);
+  } else {
+    for (const field of fieldsFor(section, defaults[locale][section])) {
+      const value = form.get(field.path);
+      if (!valid(field, value)) return { error: "invalid" as const, field: field.path };
+      if (value !== field.value) values[field.path] = value;
+    }
   }
   const saved = await repository.save(locale, section, { revision, values });
   return saved ? null : { error: "conflict" as const };
@@ -168,7 +179,7 @@ export async function getContent<K extends Section>(
     const key = parts.pop()!;
     let target = data as unknown as Record<string, unknown>;
     for (const part of parts) target = target[part] as Record<string, unknown>;
-    target[key] = kind === "number" ? (value ? Number(value) : null) : value;
+    target[key] = kind === "skills" ? JSON.parse(value) : value;
   }
   if ("email" in data) {
     const email = data.socialLinks.find((item) => item.icon === "email");

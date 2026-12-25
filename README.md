@@ -15,7 +15,7 @@ A personal portfolio for **Saeed Panahi**, styled as a **VS Code editor**: title
 | **TypeScript** (strict)                | Type-safe data contracts between the service layer and the UI.   |
 | **Tailwind CSS v4** (CSS-first)        | Utility styling with theme tokens defined in CSS — no JS config. |
 | **Next.js Server Actions**             | Admin login, publishing and language selection.                  |
-| **framer-motion**                      | Pane slide-ins, drawer transitions, scroll-in skill bars.        |
+| **framer-motion**                      | Pane transitions, drawers and drag-and-drop skill ordering.     |
 | **react-hook-form + zod**              | Typed, validated contact form.                                   |
 | **zustand**                            | Available for future client state (not yet used).                |
 | **Jest + React Testing Library**       | Unit tests for chrome, theme, Copilot, pages, and services.      |
@@ -56,7 +56,7 @@ npm run format       # Prettier --write
 ## Admin and persistence
 
 1. Set `ADMIN_PASSWORD` in the server environment or in local `.env.local`. Use a unique random password of at least 16 characters. Restart Next.js after changing it. The public site works when sign-in is disabled.
-2. Open `/admin`, sign in, and select a section and language. Edit the existing fields and select **Publish changes**. Each language saves independently. Leave a skill percentage empty to show it without a rating. The README body uses Markdown.
+2. Open `/admin`, sign in, and select a section and language. Edit the fields and select **Publish changes**. Each language saves independently. In Skills, add or remove entries and drag their handles or use the arrow buttons to reorder each category. Empty categories stay hidden on the public page. The README body uses Markdown.
 3. For deployment, use one Node.js instance over HTTPS. Set `PORTFOLIO_DATA_DIR=/data/portfolio` and attach the persistent disk named `my-portfolio-disk` as configured in `liara.json`. Ensure the app can write to the mount. Back up this folder before moving hosts.
 
 Local edits default to `.portfolio-data/` under the server working directory. Each JSON file stores one section’s overrides and revision. Writes use atomic file replacement and reject stale edits. Keep the directory private and outside `public/`. Array entries are identified by their position, so migrate saved overrides if you reorder the defaults.

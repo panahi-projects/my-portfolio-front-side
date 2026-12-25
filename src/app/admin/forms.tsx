@@ -6,6 +6,7 @@ import { VscArrowLeft, VscEdit, VscLock, VscSave, VscSignOut } from "react-icons
 import type { Locale } from "@/content/locale";
 import type { Field } from "@/services/content/content";
 import { login, logout, publish } from "./actions";
+import { SkillsEditor } from "./SkillsEditor";
 
 const button =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded bg-[var(--color-accent)] px-4 py-2 font-semibold text-editor hover:brightness-110 disabled:cursor-default disabled:opacity-50";
@@ -79,8 +80,10 @@ export function Editor({ locale, section, sections, revision, fields }: EditorPr
   const [showResult, setShowResult] = useState(false);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const dirty = fields.some((field) => (edits[field.path] ?? field.value) !== field.value);
+  const skills = fields.find((field) => field.kind === "skills");
   const groups = new Map<string, Field[]>();
   for (const field of fields) {
+    if (field.kind === "skills") continue;
     const group = field.path.includes(".") ? field.path.split(".")[0] : "overview";
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group)!.push(field);
@@ -152,7 +155,23 @@ export function Editor({ locale, section, sections, revision, fields }: EditorPr
               ))}
             </nav>
           </div>
-          <fieldset disabled={pending} className="min-w-0 space-y-4">
+          <fieldset disabled={pending} className="min-w-0 space-y-4 disabled:pointer-events-none">
+            {skills && (
+              <>
+                <input
+                  type="hidden"
+                  name={skills.path}
+                  value={edits[skills.path] ?? skills.value}
+                />
+                <SkillsEditor
+                  initial={skills.value}
+                  onChange={(value) => {
+                    setShowResult(false);
+                    setEdits({ [skills.path]: value });
+                  }}
+                />
+              </>
+            )}
             {[...groups].map(([group, items]) => (
               <fieldset
                 key={group}
@@ -167,7 +186,7 @@ export function Editor({ locale, section, sections, revision, fields }: EditorPr
                     const props = {
                       name: path,
                       value: edits[path] ?? field.value,
-                      required: kind !== "number",
+                      required: true,
                       dir: kind === "email" || path.endsWith(".href") ? "ltr" : "auto",
                       onChange: (
                         event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -182,10 +201,7 @@ export function Editor({ locale, section, sections, revision, fields }: EditorPr
                       path === "banner";
                     return (
                       <label key={path} className={wide ? "sm:col-span-2" : ""}>
-                        <span className="mb-1.5 block text-xs">
-                          {fieldLabel(path)}
-                          {kind === "number" && " (%)"}
-                        </span>
+                        <span className="mb-1.5 block text-xs">{fieldLabel(path)}</span>
                         {kind === "textarea" ? (
                           <textarea
                             {...props}
@@ -197,9 +213,6 @@ export function Editor({ locale, section, sections, revision, fields }: EditorPr
                           <input
                             {...props}
                             type={kind}
-                            min={kind === "number" ? 0 : undefined}
-                            max={kind === "number" ? 100 : undefined}
-                            placeholder={kind === "number" ? "Unrated" : undefined}
                             className={
                               control + (kind === "color" ? " h-10 cursor-pointer p-1" : "")
                             }

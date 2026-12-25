@@ -1,4 +1,5 @@
 import { mkdtemp, rm } from "node:fs/promises";
+import { repository } from "../repository";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { getContent, getEditor, saveSection } from "../content";
@@ -53,16 +54,54 @@ it("preserves the other language and rejects a concurrent stale save", async () 
   expect(await getContent("en", "home")).toEqual(defaults.en.home);
 });
 
-it("rejects unsafe links and invalid ratings before writing anything", async () => {
+it("rejects unsafe links before writing anything", async () => {
   const { form, revision } = await formFor("en", "home");
   for (const href of ["javascript:alert(1)", "//example.org", "/\\example.org"]) {
     form.set("ctaButtons.0.href", href);
     expect(await saveSection("en", "home", revision, form)).toMatchObject({ error: "invalid" });
   }
-  const skills = await formFor("en", "skills");
-  skills.form.set("categories.0.skills.0.proficiency", "101");
-  expect(await saveSection("en", "skills", skills.revision, skills.form)).toMatchObject({
-    error: "invalid",
-  });
   expect(await getContent("en", "home")).toEqual(defaults.en.home);
+});
+
+it("keeps legacy names and saves ordered skills and icons independently per locale", async () => {
+  await repository.save("en", "skills", {
+    revision: "",
+    values: {
+      "categories.0.name": "Languages I use",
+      "categories.0.skills.0.name": "JS",
+      "categories.0.skills.0.proficiency": "80",
+    },
+  });
+  const { form, revision } = await formFor("en", "skills");
+  const { categories } = await getContent("en", "skills");
+  expect(categories[0].name).toBe("Languages I use");
+  expect(categories[0].skills[0]).toEqual({ name: "JS", icon: "javascript" });
+  categories[0].skills = [
+    categories[0].skills[1],
+    { name: "Go", icon: "go" },
+    categories[0].skills[0],
+  ];
+  categories[1].skills = [];
+  form.set("categories", JSON.stringify(categories));
+  expect(await saveSection("en", "skills", revision, form)).toBeNull();
+  expect(await getContent("en", "skills")).toEqual({ categories });
+  expect(await getContent("fa", "skills")).toEqual(defaults.fa.skills);
+  expect(await saveSection("en", "skills", revision, form)).toEqual({ error: "conflict" });
+});
+
+it("rejects malformed or duplicate skills and unrecognized icon paths", async () => {
+  const { form, revision } = await formFor("en", "skills");
+  const { categories } = await getContent("en", "skills");
+  for (const invalid of [
+    { name: "   ", icon: "generic" },
+    { name: "JavaScript", icon: "javascript" },
+    { name: "Custom", icon: "../../private" },
+  ]) {
+    categories[0].skills[1] = invalid;
+    form.set("categories", JSON.stringify(categories));
+    expect(await saveSection("en", "skills", revision, form)).toMatchObject({
+      error: "invalidSkills",
+    });
+  }
+  expect(await getContent("en", "skills")).toEqual(defaults.en.skills);
 });
